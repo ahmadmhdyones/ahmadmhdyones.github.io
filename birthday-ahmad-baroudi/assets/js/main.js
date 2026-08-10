@@ -1,7 +1,7 @@
 /** نقطة الانطلاق — تُجمّع كل الأجزاء وتوزّع محتوى data.js على الصفحة. */
 
 import { CONFIG } from './data.js';
-import { $, num, setNumeralMode, toast } from './utils/dom.js';
+import { $, num, setNumeralMode } from './utils/dom.js';
 import { ageTurning } from './utils/date.js';
 
 import { initStars } from './modules/stars.js';
@@ -10,8 +10,8 @@ import { initCountdown } from './modules/countdown.js';
 import { initCake } from './modules/cake.js';
 import { initLetter } from './modules/letter.js';
 import { initGallery } from './modules/gallery.js';
-import { initTimeline } from './modules/timeline.js';
-import { initWishes } from './modules/wishes.js';
+import { initDuas } from './modules/duas.js';
+import { initShare } from './modules/share.js';
 import { initMusic } from './modules/music.js';
 import { celebrate } from './modules/confetti.js';
 
@@ -31,6 +31,13 @@ function fillText() {
   const closing = $('[data-closing]');
   if (closing) closing.textContent = CONFIG.closing || '';
 
+  const age = ageTurning(CONFIG.birthDate);
+  const closingAge = $('[data-closing-age]');
+  if (closingAge) closingAge.textContent = `${num(age)} عامًا من الخير… وكلُّ عامٍ أجملُ من الذي قبله`;
+
+  const closingSign = $('[data-closing-sign]');
+  if (closingSign) closingSign.textContent = CONFIG.from ? `— ${CONFIG.from}` : '';
+
   const today = $('[data-countdown-today]');
   if (today) today.textContent = `🎉 اليومَ هو اليوم — كلُّ عامٍ وأنتَ بخير يا ${CONFIG.firstName || CONFIG.name}`;
 
@@ -41,36 +48,7 @@ function fillText() {
   if (year) year.textContent = num(new Date().getFullYear());
 }
 
-/* ── المشاركة والاحتفال ─────────────────────────── */
-
-function initShare() {
-  const button = $('[data-share]');
-  if (!button) return;
-
-  button.addEventListener('click', async () => {
-    const payload = {
-      title: `كل عام وأنت بخير — ${CONFIG.name}`,
-      text: `صفحة صغيرة بمناسبة عيد ميلاد ${CONFIG.name} 🤍`,
-      url: location.href,
-    };
-
-    if (navigator.share) {
-      try {
-        await navigator.share(payload);
-        return;
-      } catch {
-        /* أُلغيت المشاركة */
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(location.href);
-      toast('نُسخ رابط الصفحة 🤍');
-    } catch {
-      toast(location.href);
-    }
-  });
-}
+/* ── زر الرجوع للأعلى ───────────────────────────── */
 
 function initToTop() {
   const button = $('[data-to-top]');
@@ -86,8 +64,8 @@ function initToTop() {
 fillText();
 initStars();
 initReveal();
-initShare();
 initToTop();
+initShare({ name: CONFIG.name, firstName: CONFIG.firstName, from: CONFIG.from });
 
 const music = initMusic(CONFIG.music);
 
@@ -106,7 +84,6 @@ initCake({
 
 initLetter({ paragraphs: CONFIG.letter, sign: CONFIG.letterSign });
 initGallery(CONFIG.memories);
-initTimeline(CONFIG.timeline);
-initWishes({ duas: CONFIG.duas, name: CONFIG.name, whatsapp: CONFIG.whatsapp });
+initDuas(CONFIG.duas);
 
 $('[data-celebrate]')?.addEventListener('click', () => celebrate(200));

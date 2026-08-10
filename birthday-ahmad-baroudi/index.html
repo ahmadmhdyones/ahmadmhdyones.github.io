@@ -149,19 +149,8 @@
       </div>
     </section>
 
-    <!-- ═══ خط الزمن ═══ -->
-    <section class="section section--timeline" id="timeline">
-      <div class="container container--narrow">
-        <div class="section__head reveal">
-          <p class="section__eyebrow">محطّات</p>
-          <h2 class="section__title">على خطِّ الزمن</h2>
-        </div>
-        <ol class="timeline" data-timeline></ol>
-      </div>
-    </section>
-
-    <!-- ═══ الدعوات والأمنيات ═══ -->
-    <section class="section section--wishes" id="wishes">
+    <!-- ═══ الدعوات ═══ -->
+    <section class="section section--duas" id="duas">
       <div class="container">
         <div class="section__head reveal">
           <p class="section__eyebrow">من القلب</p>
@@ -170,30 +159,49 @@
         </div>
 
         <div class="duas" data-duas></div>
+      </div>
+    </section>
 
-        <div class="wishes-box reveal">
-          <div class="section__head section__head--sm">
-            <h3 class="section__title section__title--sm">أضِف دعوةً أو تمنية</h3>
-            <p class="section__sub">اكتب كلمتك، وستظهر هنا بين الدعوات.</p>
+    <!-- ═══ المشاركة ═══ -->
+    <section class="section section--share" id="share">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">انشر الفرحة</p>
+          <h2 class="section__title">شارِك الصفحة</h2>
+          <p class="section__sub">أرسلها إلى من يُحبّه… فالفرحة تكبر حين تُقسَّم.</p>
+        </div>
+
+        <div class="share reveal">
+          <div class="share__grid" data-share-grid>
+            <a class="share__btn share__btn--whatsapp" data-share-to="whatsapp" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.8A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.4c.3-.7.6-.6.9-.6h.5c.2 0 .4 0 .6.5l.7 1.7c.1.3 0 .5-.1.7l-.4.5c-.1.2-.2.3 0 .6a6 6 0 0 0 2.7 2.3c.3.1.5.1.7-.1l.5-.6c.2-.2.4-.2.6-.1l1.6.8c.4.2.4.4.4.6a2 2 0 0 1-1.4 1.4c-.7.2-2 .1-4-1.2a9 9 0 0 1-3.2-3.7c-.4-1-.4-2.2-.1-2.8z"/></svg>
+              <span>واتساب</span>
+            </a>
+
+            <a class="share__btn share__btn--telegram" data-share-to="telegram" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.4c-.7.3-.7.8.1 1l4.4 1.4 1.7 5.1c.2.6.5.7.9.3l2.4-2.2 4.6 3.4c.6.4 1 .2 1.2-.5l3-13.9c.2-.8-.3-1.2-1.7-.7z"/><path d="M7.4 13.8 16.8 8l-6.6 6.2-.3 3.6z"/></svg>
+              <span>تيليجرام</span>
+            </a>
+
+            <a class="share__btn share__btn--x" data-share-to="x" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7.5 9.6L4.4 20M20 20l-7.6-9.7L19.6 4"/></svg>
+              <span>إكس</span>
+            </a>
+
+            <button class="share__btn" type="button" data-share-to="copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"/><path d="M15 6V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9"/></svg>
+              <span>نسخ الرابط</span>
+            </button>
+
+            <button class="share__btn" type="button" data-share-to="native" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+              <span>مشاركة…</span>
+            </button>
           </div>
 
-          <form class="wish-form" data-wish-form novalidate>
-            <div class="field">
-              <input class="field__input" id="wish-name" name="name" type="text" maxlength="40" required placeholder=" " autocomplete="name">
-              <label class="field__label" for="wish-name">اسمك</label>
-            </div>
-            <div class="field">
-              <textarea class="field__input field__input--area" id="wish-text" name="text" rows="3" maxlength="280" required placeholder=" "></textarea>
-              <label class="field__label" for="wish-text">دعوتك أو تمنيتك</label>
-            </div>
-            <div class="wish-form__actions">
-              <button class="btn btn--gold" type="submit">أضِف الدعوة</button>
-              <button class="btn btn--ghost" type="button" data-wish-share hidden>أرسلها على واتساب</button>
-            </div>
-            <p class="wish-form__note">تُحفظ الدعوات في متصفحك أنت فقط، ولا تُرسل إلى أي مكان.</p>
-          </form>
-
-          <div class="wishes-list" data-wishes-list aria-live="polite"></div>
+          <p class="share__link">
+            <span class="share__url" data-share-url></span>
+          </p>
         </div>
       </div>
     </section>
@@ -201,12 +209,25 @@
     <!-- ═══ الختام ═══ -->
     <section class="section section--closing" id="closing">
       <div class="container container--narrow">
-        <div class="closing reveal">
+        <div class="closing card card--corners reveal">
+          <span class="closing__glow" aria-hidden="true"></span>
+
           <svg class="closing__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"/></svg>
+
+          <p class="closing__age" data-closing-age></p>
           <p class="closing__line" data-closing></p>
+
+          <div class="ornament ornament--sm" aria-hidden="true">
+            <span class="ornament__line"></span>
+            <svg class="ornament__star" viewBox="0 0 24 24"><path d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"/></svg>
+            <span class="ornament__line"></span>
+          </div>
+
+          <p class="closing__dua">اللهم اجعل ما بقي من عمره خيرًا مما مضى، وآخِر أيامه أحسنها.</p>
+          <p class="closing__sign" data-closing-sign></p>
+
           <div class="closing__actions">
-            <button class="btn btn--gold" type="button" data-share>شارِك الصفحة</button>
-            <button class="btn btn--ghost" type="button" data-celebrate>احتفل مرّة أخرى 🎊</button>
+            <button class="btn btn--gold" type="button" data-celebrate>احتفل مرّة أخرى 🎊</button>
           </div>
         </div>
       </div>

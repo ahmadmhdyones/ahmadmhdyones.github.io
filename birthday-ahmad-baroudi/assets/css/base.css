@@ -59,8 +59,7 @@ ol, ul { padding: 0; list-style: none; }
 /* النجمة الثمانية مملوءة */
 .ornament__star path,
 .envelope__seal path,
-.closing__star path,
-.timeline__node path { fill: currentColor; stroke: none; }
+.closing__star path { fill: currentColor; stroke: none; }
 
 /* ── طبقات الخلفية ───────────────────────────────── */
 

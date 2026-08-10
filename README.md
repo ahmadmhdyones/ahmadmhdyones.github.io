@@ -6,7 +6,7 @@
 
 | المجلّد | الوصف | الرابط |
 |---|---|---|
-| [`birthday-ahmad-baroudi/`](birthday-ahmad-baroudi/) | صفحة عيد ميلاد أحمد البارودي — تصميم عربي ليلي (HTML/CSS/JS بلا مكتبات) | [/birthday-ahmad-baroudi/](https://ahmadmhdyones.github.io/birthday-ahmad-baroudi/) |
+| [`birthday-ahmad-baroudi/`](birthday-ahmad-baroudi/) | صفحة عيد ميلاد أحمد البارودي — تصميم عربي ليلي، شموع تُطفأ بالنفخ، ذكريات، ودعوات (HTML/CSS/JS بلا مكتبات) | [/birthday-ahmad-baroudi/](https://ahmadmhdyones.github.io/birthday-ahmad-baroudi/) |
 
 ## البنية
 
