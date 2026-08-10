@@ -10,7 +10,23 @@
 import { $, el } from '../utils/dom.js';
 
 const API_SRC = 'https://www.youtube.com/iframe_api';
+const GESTURES = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
 let apiPromise = null;
+
+/**
+ * إن منع المتصفّح الصوت (لأنه لا تفاعل بعد)، نُشغّله عند أول تفاعل مهما كان:
+ * لمسة، أو ضغطة مفتاح، أو حتى تمرير الصفحة. فلا يحتاج الزائر إلى زرٍّ يضغطه.
+ */
+function onFirstGesture(action) {
+  const options = { once: true, passive: true, capture: true };
+
+  const fire = () => {
+    for (const type of GESTURES) window.removeEventListener(type, fire, options);
+    action();
+  };
+
+  for (const type of GESTURES) window.addEventListener(type, fire, options);
+}
 
 /** تحميل IFrame API مرّة واحدة. */
 function loadApi() {
@@ -81,17 +97,31 @@ function youtubeMusic(button, id, volume) {
     });
   };
 
-  /** إلغاء الصمت مع أول تفاعل — هنا يُسمع النشيد. */
+  /** إلغاء الصمت. يُستدعى مع كشف الصفحة، فقد يمنعه المتصفّح لغياب التفاعل. */
   const start = () => {
     if (!player) return;              // لم يُنشَأ المشغّل (حُجب يوتيوب مثلًا)
+
     try {
       player.unMute();
       player.setVolume(Math.round(volume * 100));
       player.playVideo();
-      setState(true);
     } catch {
-      setState(false);
+      /* نتحقّق من النتيجة أدناه */
     }
+
+    // نتأكّد بعد لحظة: هل صار مسموعًا فعلًا أم منعه المتصفّح؟
+    setTimeout(() => {
+      const audible = player.isMuted?.() === false && player.getPlayerState?.() === 1;
+      setState(audible);
+
+      if (!audible) onFirstGesture(() => {
+        try {
+          player.unMute();
+          player.playVideo();
+          setState(true);
+        } catch { /* يبقى الزر العائم متاحًا */ }
+      });
+    }, 500);
   };
 
   button.addEventListener('click', () => {
@@ -126,7 +156,14 @@ function fileMusic(button, audio, src, volume) {
 
   const start = () => {
     audio.muted = false;
-    audio.play().then(() => setState(true)).catch(() => {});
+
+    audio.play().then(() => setState(true)).catch(() => {
+      setState(false);
+      onFirstGesture(() => {
+        audio.muted = false;
+        audio.play().then(() => setState(true)).catch(() => {});
+      });
+    });
   };
 
   button.addEventListener('click', () => {

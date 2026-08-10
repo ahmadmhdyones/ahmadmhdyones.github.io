@@ -65,7 +65,7 @@ export function initGallery(memories = []) {
     img.src = item.src;
     img.alt = item.title || 'ذكرى';
     title.textContent = item.title || '';
-    meta.textContent = [item.note, formatArabic(item.date)].filter(Boolean).join(' · ');
+    meta.textContent = [item.note, formatArabic(item.date)].filter(Boolean).join('، ');
   }
 
   function open(i) {

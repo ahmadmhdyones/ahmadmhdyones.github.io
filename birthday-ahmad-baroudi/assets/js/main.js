@@ -24,7 +24,7 @@ function fillText() {
   const name = $('[data-name]');
   if (name) name.textContent = CONFIG.name;
 
-  document.title = `كل عام وأنت بخير — ${CONFIG.name}`;
+  document.title = `كل عام وأنت بخير يا ${CONFIG.name}`;
 
   const tagline = $('[data-tagline]');
   if (tagline) tagline.textContent = CONFIG.tagline || '';
@@ -34,16 +34,16 @@ function fillText() {
 
   const age = ageTurning(CONFIG.birthDate);
   const closingAge = $('[data-closing-age]');
-  if (closingAge) closingAge.textContent = `${num(age)} عامًا من الخير… وكلُّ عامٍ أجملُ من الذي قبله`;
+  if (closingAge) closingAge.textContent = `${num(age)} عامًا من الخير، وكلُّ عامٍ أجملُ من الذي قبله`;
 
   const closingSign = $('[data-closing-sign]');
-  if (closingSign) closingSign.textContent = CONFIG.from ? `— ${CONFIG.from}` : '';
+  if (closingSign) closingSign.textContent = CONFIG.from ? `من ${CONFIG.from}` : '';
 
   const today = $('[data-countdown-today]');
-  if (today) today.textContent = `🎉 اليومَ هو اليوم — كلُّ عامٍ وأنتَ بخير يا ${CONFIG.firstName || CONFIG.name}`;
+  if (today) today.textContent = `🎉 اليومَ هو اليوم، كلُّ عامٍ وأنتَ بخير يا ${CONFIG.firstName || CONFIG.name}`;
 
   const from = $('[data-footer-from]');
-  if (from) from.textContent = CONFIG.from ? `— ${CONFIG.from}` : '';
+  if (from) from.textContent = CONFIG.from ? `من ${CONFIG.from}` : '';
 
   const year = $('[data-footer-year]');
   if (year) year.textContent = num(new Date().getFullYear());

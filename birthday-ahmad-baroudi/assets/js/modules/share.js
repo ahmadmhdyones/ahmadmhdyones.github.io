@@ -7,7 +7,7 @@ export function initShare({ name = '', firstName = '', from = '' } = {}) {
   if (!grid) return;
 
   const url = location.href.split('#')[0];
-  const text = `كلُّ عامٍ وأنتَ بخير يا ${firstName || name} 🤍 صفحةٌ صغيرة بمناسبة عيد ميلاده${from ? ` — من ${from}` : ''}`;
+  const text = `كلُّ عامٍ وأنتَ بخير يا ${firstName || name} 🤍 صفحةٌ صغيرة بمناسبة عيد ميلاده${from ? `، من ${from}` : ''}`;
 
   const urlBox = $('[data-share-url]');
   if (urlBox) urlBox.textContent = url;
@@ -48,7 +48,7 @@ export function initShare({ name = '', firstName = '', from = '' } = {}) {
     nativeBtn.hidden = false;
     nativeBtn.addEventListener('click', async () => {
       try {
-        await navigator.share({ title: `كل عام وأنت بخير — ${name}`, text, url });
+        await navigator.share({ title: `كل عام وأنت بخير يا ${name}`, text, url });
       } catch {
         /* أُلغيت المشاركة */
       }

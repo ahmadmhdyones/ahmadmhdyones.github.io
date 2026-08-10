@@ -1,5 +1,6 @@
 /**
- * شاشة التحضير — لا يُعرض شيء من الصفحة حتى تجهز الخطوط والصور الأولى والنشيد.
+ * شاشة التحضير — لا يُعرض شيء من الصفحة حتى تجهز الخطوط والصور الأولى والنشيد،
+ * ثم تنكشف الصفحة وحدها بلا انتظار أي ضغطة.
  *
  * الشاشة نفسها لا تظهر إلا إذا كان JavaScript يعمل (تبدأ hidden في HTML)،
  * فلو تعطّل السكربت ظهرت الصفحة كاملة بلا بوّابة تحجبها.
@@ -9,6 +10,7 @@ import { $, $$, reducedMotion } from '../utils/dom.js';
 
 const TIMEOUT = 9000;      // حدٌّ أقصى: لا نحجب الصفحة للأبد إن تعطّل مورد
 const EAGER_IMAGES = 3;    // الصور التي ننتظرها قبل العرض
+const HOLD = 450;          // وقفة قصيرة بعد الجهوز حتى لا يكون الانتقال مفاجئًا
 
 /** وعد لا يفشل أبدًا، ويُستسلم بعد مدّة. */
 const settle = (promise, ms) => Promise.race([
@@ -39,7 +41,6 @@ export function initPreloader({ prepare, start, onDone } = {}) {
 
   const bar = $('[data-preloader-bar]');
   const status = $('[data-preloader-status]');
-  const button = $('[data-preloader-start]');
 
   // من هنا فقط نحجب الصفحة — بعد أن تأكّدنا أن السكربت يعمل
   document.documentElement.classList.add('is-loading');
@@ -54,16 +55,13 @@ export function initPreloader({ prepare, start, onDone } = {}) {
     if (status && label) status.textContent = label;
   };
 
-  const ready = () => {
-    if (status) status.textContent = 'كلُّ شيءٍ جاهز';
-    if (button) {
-      button.hidden = false;
-      button.focus({ preventScroll: true });
-    }
-  };
+  let entered = false;
 
   const enter = () => {
-    start?.();                                    // النشيد يبدأ بهذه الضغطة
+    if (entered) return;
+    entered = true;
+
+    start?.();                                    // محاولة تشغيل النشيد فورًا
     screen.classList.add('is-leaving');
     document.documentElement.classList.remove('is-loading');
 
@@ -71,16 +69,17 @@ export function initPreloader({ prepare, start, onDone } = {}) {
     reducedMotion() ? finish() : setTimeout(finish, 900);
   };
 
-  button?.addEventListener('click', enter);
-
   // تجهيز الموارد الثلاثة بالتوازي، مع حدٍّ زمني شامل
   const work = (async () => {
     await Promise.all([
-      waitForFonts().then(() => step('جهزت الخطوط…')),
-      waitForImages().then(() => step('جهزت الصور…')),
-      settle(prepare?.(), 7000).then(() => step('جهز النشيد…')),
+      waitForFonts().then(() => step('جهزت الخطوط..')),
+      waitForImages().then(() => step('جهزت الصور..')),
+      settle(prepare?.(), 7000).then(() => step('جهز النشيد..')),
     ]);
   })();
 
-  settle(work, TIMEOUT).then(ready);
+  settle(work, TIMEOUT).then(() => {
+    if (status) status.textContent = 'كلُّ شيءٍ جاهز';
+    setTimeout(enter, HOLD);
+  });
 }

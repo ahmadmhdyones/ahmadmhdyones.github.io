@@ -794,16 +794,6 @@
   min-height: 1.6em;
 }
 
-.preloader__btn { margin-block-start: 1.4rem; }
-
-.preloader__note {
-  margin-block-start: 1rem;
-  font-size: .74rem;
-  line-height: 1.7;
-  color: var(--text-mute);
-  opacity: .8;
-}
-
 /* حجب المحتوى ما دامت الشاشة قائمة.
    بلا transition على المحتوى: شاشة التحضير نفسها تتلاشى فوقه، فينتج
    تمازجٌ ناعم. (نقل التلاشي إلى المحتوى يجعله يتعلّق في منتصف الطريق.) */

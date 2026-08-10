@@ -115,7 +115,7 @@ export function initCake({ count = 7, age = 0, onAllOut } = {}) {
 
   async function startMic() {
     if (!navigator.mediaDevices?.getUserMedia || !(window.AudioContext || window.webkitAudioContext)) {
-      toast('متصفحك لا يدعم النفخ بالميكروفون — اضغط على الشموع بيدك 🤍');
+      toast('متصفحك لا يدعم النفخ بالميكروفون، اضغط على الشموع بيدك 🤍');
       return;
     }
 
@@ -125,7 +125,7 @@ export function initCake({ count = 7, age = 0, onAllOut } = {}) {
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
     } catch {
-      toast('لم يُسمح بالوصول إلى الميكروفون — اضغط على الشموع بيدك 🤍');
+      toast('لم يُسمح بالوصول إلى الميكروفون، اضغط على الشموع بيدك 🤍');
       return;
     }
 
@@ -142,7 +142,7 @@ export function initCake({ count = 7, age = 0, onAllOut } = {}) {
     mic = { stream, audioCtx, raf: 0 };
     micBtn?.classList.add('is-active');
     micBtn?.setAttribute('aria-pressed', 'true');
-    if (micLabel) micLabel.textContent = 'أستمع… انفخ الآن';
+    if (micLabel) micLabel.textContent = 'أستمع.. انفخ الآن';
 
     const listen = () => {
       if (!mic) return;

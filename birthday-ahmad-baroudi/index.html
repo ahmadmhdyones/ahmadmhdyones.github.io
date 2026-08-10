@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>كل عام وأنت بخير — أحمد البارودي</title>
+    <title>كل عام وأنت بخير يا أحمد البارودي</title>
     <meta
       name="description"
       content="صفحة احتفال بعيد ميلاد أحمد البارودي: شموع تُطفأ، ذكريات، رسالة، ودعوات من القلب."
@@ -13,10 +13,10 @@
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="كل عام وأنت بخير — أحمد البارودي" />
+    <meta property="og:title" content="كل عام وأنت بخير يا أحمد البارودي" />
     <meta
       property="og:description"
-      content="ذكريات ودعوات وأمنيات… بمناسبة عيد ميلاد أحمد البارودي."
+      content="ذكريات ودعوات وأمنيات بمناسبة عيد ميلاد أحمد البارودي."
     />
     <meta property="og:image" content="assets/img/og-cover.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -44,16 +44,10 @@
     <canvas class="confetti-canvas" aria-hidden="true"></canvas>
 
     <!-- ═══ شاشة التحضير ═══
-       تبدأ مخفيّة، ولا يُظهرها إلا JavaScript — فلو تعطّل السكربت
-       ظهرت الصفحة كاملة بلا بوّابة تحجبها. -->
-    <div
-      class="preloader"
-      data-preloader
-      hidden
-      role="dialog"
-      aria-modal="true"
-      aria-label="تحضير الصفحة"
-    >
+       تبدأ مخفيّة، ولا يُظهرها إلا JavaScript، فلو تعطّل السكربت
+       ظهرت الصفحة كاملة بلا بوّابة تحجبها.
+       تنكشف الصفحة وحدها بمجرّد جهوز كل شيء، بلا انتظار أي ضغطة. -->
+    <div class="preloader" data-preloader hidden aria-label="جارٍ التحضير">
       <div class="preloader__inner">
         <svg class="preloader__star" viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -68,19 +62,7 @@
           <span></span>
         </div>
         <p class="preloader__status" data-preloader-status aria-live="polite">
-          جارٍ التحضير…
-        </p>
-
-        <button
-          class="btn btn--gold preloader__btn"
-          type="button"
-          data-preloader-start
-          hidden
-        >
-          ابدأ الاحتفال 🎉
-        </button>
-        <p class="preloader__note">
-          الضغط يبدأ النشيد — المتصفّحات لا تسمح بتشغيل الصوت من تلقاء نفسه.
+          جارٍ التحضير..
         </p>
       </div>
     </div>
@@ -133,7 +115,7 @@
             </div>
           </div>
           <p class="countdown__today" data-countdown-today hidden>
-            🎉 اليومَ هو اليوم — كلُّ عامٍ وأنتَ بخير يا أحمد
+            🎉 اليومَ هو اليوم، كلُّ عامٍ وأنتَ بخير يا أحمد
           </p>
         </section>
 
@@ -153,7 +135,7 @@
           <div class="section__head reveal">
             <p class="section__eyebrow">اللحظة الأولى</p>
             <h2 class="section__title">أطفئ الشموع</h2>
-            <p class="section__sub">اضغط على كلِّ شمعة… أو انفخ بصوتك!!!</p>
+            <p class="section__sub">اضغط على كلِّ شمعة.. أو انفخ بصوتك!!!</p>
           </div>
 
           <div class="cake-stage reveal">
@@ -190,7 +172,7 @@
             </div>
 
             <p class="cake__hint" data-cake-hint aria-live="polite">
-              بقيت <span data-candles-left>٠</span> شموع…
+              بقيت <span data-candles-left>٠</span> شموع..
             </p>
             <p class="cake__wish" data-cake-done hidden>
               عشتَ وعاشَ مَن يُحبّك 🤍<br /><span>أمنيتُك في طريقها إليك.</span>
@@ -247,7 +229,7 @@
           <div class="section__head reveal">
             <p class="section__eyebrow">أرشيف القلب</p>
             <h2 class="section__title">ذكريات</h2>
-            <p class="section__sub">لحظاتٌ صغيرة… لكنها لا تُنسى.</p>
+            <p class="section__sub">لحظاتٌ صغيرة.. لكنها لا تُنسى.</p>
           </div>
           <div class="gallery" data-gallery></div>
         </div>
@@ -260,7 +242,7 @@
             <p class="section__eyebrow">من القلب</p>
             <h2 class="section__title">دعواتي لك</h2>
             <p class="section__sub">
-              دعواتٌ صادقة… أرجو أن يكتبها الله لك كلَّها.
+              دعواتٌ صادقة.. أرجو أن يكتبها الله لك كلَّها.
             </p>
           </div>
 
@@ -275,7 +257,7 @@
             <p class="section__eyebrow">انشر الفرحة</p>
             <h2 class="section__title">شارِك الصفحة</h2>
             <p class="section__sub">
-              أرسلها إلى من يُحبّه… فالفرحة تكبر حين تُقسَّم.
+              أرسلها إلى من يُحبّه.. فالفرحة تكبر حين تُقسَّم.
             </p>
           </div>
 
@@ -347,7 +329,7 @@
                     d="M12 15V3m0 0L8 7m4-4l4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
                   />
                 </svg>
-                <span>مشاركة…</span>
+                <span>مشاركة..</span>
               </button>
             </div>
 
