@@ -11,7 +11,6 @@
   padding: .72rem 1.5rem;
   font-family: var(--font-display);
   font-size: var(--step--1);
-  letter-spacing: .04em;
   border-radius: 99px;
   transition: transform .22s var(--ease), box-shadow .28s var(--ease),
               background-color .28s var(--ease), border-color .28s var(--ease), color .28s var(--ease);
@@ -94,7 +93,7 @@
 
 .countdown__label {
   font-size: var(--step--1);
-  letter-spacing: .16em;
+  word-spacing: .4em;
   color: var(--text-mute);
   margin-block-end: 1rem;
 }
@@ -128,7 +127,6 @@
 .countdown__unit {
   display: block;
   font-size: .72rem;
-  letter-spacing: .1em;
   color: var(--text-mute);
 }
 
@@ -391,7 +389,7 @@
   inset-inline: 0;
   font-family: var(--font-display);
   font-size: var(--step--1);
-  letter-spacing: .14em;
+  word-spacing: .35em;
   color: var(--gold-300);
 }
 
@@ -722,3 +720,96 @@
   .lightbox__nav--next { grid-area: 2 / 1; justify-self: start; }
   .lightbox__figure { grid-area: 1 / 1; }
 }
+
+/* ── شاشة التحضير ────────────────────────────────── */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(27, 37, 89, .55), transparent 70%),
+    var(--ink-900);
+  transition: opacity .8s var(--ease), visibility .8s var(--ease);
+}
+
+.preloader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader__inner { max-width: 30rem; }
+
+.preloader__star {
+  width: 44px;
+  margin-inline: auto;
+  color: var(--gold-300);
+  fill: currentColor;
+  filter: drop-shadow(0 0 22px rgba(232, 195, 106, .55));
+  animation: spin-slow 14s linear infinite, twinkle 3.4s ease-in-out infinite;
+}
+
+.preloader__eyebrow {
+  margin-block-start: 1.6rem;
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  word-spacing: .5em;
+  color: var(--gold-400);
+}
+
+.preloader__name {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  color: var(--gold-200);
+}
+
+.preloader__bar {
+  position: relative;
+  width: min(15rem, 60vw);
+  height: 2px;
+  margin: 1.8rem auto .9rem;
+  background: rgba(232, 195, 106, .16);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.preloader__bar span {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--progress, 4%);
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-200));
+  border-radius: 99px;
+  transition: width .5s var(--ease);
+}
+
+.preloader__status {
+  font-size: var(--step--1);
+  color: var(--text-mute);
+  min-height: 1.6em;
+}
+
+.preloader__btn { margin-block-start: 1.4rem; }
+
+.preloader__note {
+  margin-block-start: 1rem;
+  font-size: .74rem;
+  line-height: 1.7;
+  color: var(--text-mute);
+  opacity: .8;
+}
+
+/* حجب المحتوى ما دامت الشاشة قائمة.
+   بلا transition على المحتوى: شاشة التحضير نفسها تتلاشى فوقه، فينتج
+   تمازجٌ ناعم. (نقل التلاشي إلى المحتوى يجعله يتعلّق في منتصف الطريق.) */
+.is-loading { overflow: hidden; }
+
+.is-loading .hero,
+.is-loading main,
+.is-loading .footer,
+.is-loading .floating { opacity: 0; }

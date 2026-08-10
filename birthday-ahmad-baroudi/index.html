@@ -34,6 +34,26 @@
   <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
   <canvas class="confetti-canvas" aria-hidden="true"></canvas>
 
+  <!-- ═══ شاشة التحضير ═══
+       تبدأ مخفيّة، ولا يُظهرها إلا JavaScript — فلو تعطّل السكربت
+       ظهرت الصفحة كاملة بلا بوّابة تحجبها. -->
+  <div class="preloader" data-preloader hidden role="dialog" aria-modal="true" aria-label="تحضير الصفحة">
+    <div class="preloader__inner">
+      <svg class="preloader__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"/></svg>
+
+      <p class="preloader__eyebrow">بمناسبة عيد ميلاد</p>
+      <p class="preloader__name">أحمد البارودي</p>
+
+      <div class="preloader__bar" data-preloader-bar aria-hidden="true"><span></span></div>
+      <p class="preloader__status" data-preloader-status aria-live="polite">جارٍ التحضير…</p>
+
+      <button class="btn btn--gold preloader__btn" type="button" data-preloader-start hidden>
+        ابدأ الاحتفال 🎉
+      </button>
+      <p class="preloader__note">الضغط يبدأ النشيد — المتصفّحات لا تسمح بتشغيل الصوت من تلقاء نفسه.</p>
+    </div>
+  </div>
+
   <a class="skip-link" href="#memories">تجاوز إلى الذكريات</a>
 
   <!-- ═══ الغلاف ═══ -->

@@ -1,48 +1,41 @@
 /**
- * نشيد الخلفية — من يوتيوب أو من ملف محلي.
+ * نشيد الخلفية — يوتيوب (عبر IFrame API) أو ملف محلي.
  *
- * يوتيوب: يُبنى الـ iframe عند أول ضغطة فقط (لا قبلها)، فلا يُحمَّل شيء من
- * يوتيوب ولا يُسجَّل أي طلب قبل موافقة المستخدم — ولأن الإنشاء يأتي بعد
- * تفاعل حقيقي، تسمح المتصفّحات بالتشغيل الصوتي.
+ * لماذا خطوتان (prepare ثم start)؟
+ * المتصفّحات تمنع تشغيل صوت مسموع بلا تفاعل من المستخدم. الحلّ المضمون:
+ *   prepare() → يُحمّل المشغّل صامتًا (التشغيل الصامت مسموح) فيصير الصوت جاهزًا فعلًا.
+ *   start()   → يُلغي الصمت عند أول ضغطة، فيبدأ النشيد فورًا بلا انتظار تحميل.
  */
 
-import { $, el, toast } from '../utils/dom.js';
+import { $, el } from '../utils/dom.js';
 
-function youtubePlayer(button, id, volume) {
-  let frame = null;
+const API_SRC = 'https://www.youtube.com/iframe_api';
+let apiPromise = null;
+
+/** تحميل IFrame API مرّة واحدة. */
+function loadApi() {
+  if (apiPromise) return apiPromise;
+
+  apiPromise = new Promise((resolve, reject) => {
+    if (window.YT?.Player) { resolve(window.YT); return; }
+
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previous?.();
+      resolve(window.YT);
+    };
+
+    const script = el('script', { src: API_SRC, async: true });
+    script.addEventListener('error', () => reject(new Error('تعذّر تحميل مشغّل يوتيوب')));
+    document.head.append(script);
+  });
+
+  return apiPromise;
+}
+
+function youtubeMusic(button, id, volume) {
+  let player = null;
   let playing = false;
-
-  const command = (func, args = []) => {
-    frame?.contentWindow?.postMessage(
-      JSON.stringify({ event: 'command', func, args }), '*',
-    );
-  };
-
-  const build = () => {
-    const params = new URLSearchParams({
-      enablejsapi: '1',
-      autoplay: '1',
-      loop: '1',
-      playlist: id,            // مطلوب مع loop لتكرار مقطع واحد
-      controls: '0',
-      modestbranding: '1',
-      rel: '0',
-      playsinline: '1',
-    });
-
-    // إطار صغير خارج مجال البصر — لا نستخدم display:none لأنه يوقف التشغيل
-    frame = el('iframe', {
-      class: 'yt-frame',
-      src: `https://www.youtube-nocookie.com/embed/${id}?${params}`,
-      title: 'نشيد الخلفية',
-      allow: 'autoplay; encrypted-media',
-      tabindex: '-1',
-      'aria-hidden': 'true',
-    });
-
-    document.body.append(frame);
-    setTimeout(() => command('setVolume', [Math.round(volume * 100)]), 1500);
-  };
 
   const setState = (on) => {
     playing = on;
@@ -50,63 +43,111 @@ function youtubePlayer(button, id, volume) {
     button.classList.toggle('is-playing', on);
   };
 
-  const play = () => {
-    if (!frame) build();
-    else command('playVideo');
-    setState(true);
+  /** يُنشئ المشغّل صامتًا ويحلّ الوعد عند جهوزه (أو عند فشله، فلا نُعطّل الصفحة). */
+  const prepare = async () => {
+    const YT = await loadApi();
+
+    return new Promise((resolve) => {
+      const wrap = el('div', { class: 'yt-frame', 'aria-hidden': 'true' });
+      const holder = el('div');
+      wrap.append(holder);
+      document.body.append(wrap);
+
+      player = new YT.Player(holder, {
+        videoId: id,
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: {
+          autoplay: 1,
+          mute: 1,                 // التشغيل الصامت مسموح، وبه يُحمَّل الصوت مسبقًا
+          loop: 1,
+          playlist: id,            // مطلوب مع loop لتكرار مقطع واحد
+          controls: 0,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: 1,
+        },
+        events: {
+          onReady: (event) => {
+            event.target.setVolume(Math.round(volume * 100));
+            resolve();
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING && !player?.isMuted?.()) setState(true);
+            if (event.data === YT.PlayerState.PAUSED) setState(false);
+          },
+          onError: () => resolve(),
+        },
+      });
+    });
+  };
+
+  /** إلغاء الصمت مع أول تفاعل — هنا يُسمع النشيد. */
+  const start = () => {
+    if (!player) return;              // لم يُنشَأ المشغّل (حُجب يوتيوب مثلًا)
+    try {
+      player.unMute();
+      player.setVolume(Math.round(volume * 100));
+      player.playVideo();
+      setState(true);
+    } catch {
+      setState(false);
+    }
   };
 
   button.addEventListener('click', () => {
-    if (!playing) play();
-    else { command('pauseVideo'); setState(false); }
+    if (!player) {                    // محاولة ثانية إن فشل التحضير
+      prepare().then(start).catch(() => {});
+      return;
+    }
+    if (playing) { player.pauseVideo(); setState(false); }
+    else { player.unMute(); player.playVideo(); setState(true); }
   });
 
-  return { play };
+  return { prepare, start };
 }
 
-function filePlayer(button, audio, src, volume) {
+function fileMusic(button, audio, src, volume) {
   audio.src = src;
   audio.volume = volume;
-
-  audio.addEventListener('error', () => {
-    button.remove();
-    toast('لم يُعثر على ملف النشيد.');
-  });
+  audio.preload = 'auto';
+  audio.muted = true;
 
   const setState = (on) => {
     button.setAttribute('aria-pressed', String(on));
     button.classList.toggle('is-playing', on);
   };
 
-  const play = async () => {
-    try {
-      await audio.play();
-      setState(true);
-    } catch {
-      /* منع التشغيل التلقائي — ينتظر ضغطة المستخدم */
-    }
+  const prepare = () => new Promise((resolve) => {
+    if (audio.readyState >= 3) { resolve(); return; }
+    audio.addEventListener('canplaythrough', resolve, { once: true });
+    audio.addEventListener('error', resolve, { once: true });
+    audio.play().catch(() => {});          // تشغيل صامت لتحميل الصوت مسبقًا
+  });
+
+  const start = () => {
+    audio.muted = false;
+    audio.play().then(() => setState(true)).catch(() => {});
   };
 
   button.addEventListener('click', () => {
-    if (audio.paused) play();
+    if (audio.paused) { audio.muted = false; start(); }
     else { audio.pause(); setState(false); }
   });
 
-  return { play };
+  return { prepare, start };
 }
 
 export function initMusic({ youtube = '', src = '', volume = 0.35 } = {}) {
   const button = $('[data-music]');
   const audio = $('[data-audio]');
-  if (!button) return { play() {} };
 
-  if (!youtube && !src) {          // لا نشيد → لا زر
-    button.remove();
-    return { play() {} };
+  if (!button || (!youtube && !src)) {     // لا نشيد → لا زر
+    button?.remove();
+    return { prepare: () => Promise.resolve(), start() {} };
   }
 
   button.hidden = false;
   return youtube
-    ? youtubePlayer(button, youtube, volume)
-    : filePlayer(button, audio, src, volume);
+    ? youtubeMusic(button, youtube, volume)
+    : fileMusic(button, audio, src, volume);
 }

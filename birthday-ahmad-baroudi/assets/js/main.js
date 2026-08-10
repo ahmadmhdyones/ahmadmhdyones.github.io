@@ -2,10 +2,10 @@
 
 import { CONFIG } from './data.js';
 import { $, num, setNumeralMode } from './utils/dom.js';
-import { ageTurning } from './utils/date.js';
+import { ageTurning, isBirthdayToday } from './utils/date.js';
 
 import { initStars } from './modules/stars.js';
-import { initReveal } from './modules/reveal.js';
+import { initReveal, armReveals } from './modules/reveal.js';
 import { initCountdown } from './modules/countdown.js';
 import { initCake } from './modules/cake.js';
 import { initLetter } from './modules/letter.js';
@@ -13,6 +13,7 @@ import { initGallery } from './modules/gallery.js';
 import { initDuas } from './modules/duas.js';
 import { initShare } from './modules/share.js';
 import { initMusic } from './modules/music.js';
+import { initPreloader } from './modules/preloader.js';
 import { celebrate } from './modules/confetti.js';
 
 setNumeralMode(CONFIG.arabicNumerals);
@@ -69,16 +70,14 @@ initShare({ name: CONFIG.name, firstName: CONFIG.firstName, from: CONFIG.from })
 
 const music = initMusic(CONFIG.music);
 
-initCountdown(CONFIG.birthDate, {
-  onBirthday: () => setTimeout(() => celebrate(120), 900),
-});
+initCountdown(CONFIG.birthDate);
 
 initCake({
   count: CONFIG.candles,
   age: ageTurning(CONFIG.birthDate),
   onAllOut: () => {
     celebrate(190);
-    music.play();
+    music.start();
   },
 });
 
@@ -87,3 +86,14 @@ initGallery(CONFIG.memories);
 initDuas(CONFIG.duas);
 
 $('[data-celebrate]')?.addEventListener('click', () => celebrate(200));
+
+/* ── شاشة التحضير: تحجب الصفحة حتى يجهز كل شيء، ثم تفتحها بضغطة ── */
+
+initPreloader({
+  prepare: music.prepare,
+  start: music.start,
+  onDone: () => {
+    armReveals();
+    if (isBirthdayToday(CONFIG.birthDate)) setTimeout(() => celebrate(200), 500);
+  },
+});

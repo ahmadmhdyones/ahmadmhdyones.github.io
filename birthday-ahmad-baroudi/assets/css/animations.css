@@ -82,3 +82,7 @@
   .candle__flame { opacity: 1; }
   .hero__name { background-position: 50% 50%; }
 }
+
+@keyframes spin-slow {
+  to { rotate: 360deg; }
+}
