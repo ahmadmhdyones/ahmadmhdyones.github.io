@@ -44,15 +44,21 @@ export const CONFIG = {
   letterSign: '— أخوك أحمد',        // ✏️
 
   // ── الذكريات (الصور) ──────────────────────────────────────
-  // ✏️ ضع صورك في assets/img/photos/ ثم عدّل الأسماء والتعليقات.
-  //    featured: true تجعل الصورة تأخذ مساحة أكبر في الشبكة.
+  // ✏️ التعليقات أدناه عامّة — استبدلها بالقصّة الحقيقية لكل صورة.
+  //    featured: true تجعل الصورة تأخذ مساحة ٢×٢ في الشبكة.
   memories: [
-    { src: 'assets/img/photos/01.jpg', title: 'أول لقاء',        note: 'بداية كل شيء',            date: '',  featured: true },
-    { src: 'assets/img/photos/02.jpg', title: 'ليلة لا تُنسى',    note: 'ضحكنا حتى تعبنا',         date: '' },
-    { src: 'assets/img/photos/03.jpg', title: 'على الطريق',      note: 'رحلةٌ قصيرة، ذكرى طويلة', date: '' },
-    { src: 'assets/img/photos/04.jpg', title: 'قهوة الصباح',     note: 'حديثٌ لا ينتهي',           date: '' },
-    { src: 'assets/img/photos/05.jpg', title: 'يومٌ مميّز',       note: 'كنتَ سعيدًا هنا',          date: '' },
-    { src: 'assets/img/photos/06.jpg', title: 'نحن',             note: 'ولا شيء آخر يهم',         date: '' },
+    { src: 'assets/img/photos/01.jpg', title: 'مع الأحبّة',      note: 'وجوهٌ لا تغيب',            date: '', featured: true },
+    { src: 'assets/img/photos/02.jpg', title: 'ليلةٌ جميلة',      note: 'فرحٌ يجمع القلوب',         date: '' },
+    { src: 'assets/img/photos/03.jpg', title: 'الشلّة',           note: 'كلُّنا هنا',               date: '' },
+    { src: 'assets/img/photos/04.jpg', title: 'صفٌّ واحد',        note: 'كتفًا إلى كتف',            date: '' },
+    { src: 'assets/img/photos/05.jpg', title: 'حول الطاولة',      note: 'حديثٌ لا ينتهي',           date: '' },
+    { src: 'assets/img/photos/06.jpg', title: 'جلسةٌ هادئة',      note: 'أبسطُ الأوقات أجملُها',    date: '' },
+    { src: 'assets/img/photos/07.jpg', title: 'أنا وأنت',         note: 'صحبةٌ من القلب',           date: '' },
+    { src: 'assets/img/photos/08.jpg', title: 'لحظة',             note: 'التُقطت على عجل',          date: '' },
+    { src: 'assets/img/photos/09.jpg', title: 'في الطريق',        note: 'خطواتٌ ومشاوير',           date: '' },
+    { src: 'assets/img/photos/10.jpg', title: 'ضحكة',             note: 'بلا سببٍ… وهذا أجملُ ما فيها', date: '' },
+    { src: 'assets/img/photos/11.jpg', title: 'ابتسِم',           note: 'هكذا نحبُّك',              date: '' },
+    { src: 'assets/img/photos/12.jpg', title: 'ونحن معًا',        note: 'وكلُّ عامٍ ونحن معًا',     date: '' },
   ],
 
   // ── الدعوات ───────────────────────────────────────────────
