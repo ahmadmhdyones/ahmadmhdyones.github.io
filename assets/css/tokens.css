@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════════════
+   المتغيّرات — الألوان، الخطوط، المقاسات
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  /* ليل عربي */
+  --ink-900: #040614;
+  --ink-800: #070b1c;
+  --ink-700: #0b1230;
+  --ink-600: #131b44;
+  --ink-500: #1b2559;
+
+  /* ذهب */
+  --gold-100: #fbf0d2;
+  --gold-200: #f6e3b0;
+  --gold-300: #e8c36a;
+  --gold-400: #d4a94a;
+  --gold-500: #b8912f;
+
+  --cream: #fbf3e4;
+  --rose: #c97f8c;
+  --teal: #3e8c88;
+
+  /* نصوص */
+  --text: #f4eede;
+  --text-dim: #cfc7b4;
+  --text-mute: #9d9887;
+
+  /* أسطح وحدود */
+  --surface: linear-gradient(160deg, rgba(27, 37, 89, .55), rgba(7, 11, 28, .78));
+  --surface-gold: linear-gradient(160deg, rgba(232, 195, 106, .12), rgba(232, 195, 106, .02));
+  --hairline: rgba(232, 195, 106, .22);
+  --hairline-strong: rgba(232, 195, 106, .45);
+
+  /* خطوط */
+  --font-display: 'Reem Kufi', 'Cairo', system-ui, sans-serif;
+  --font-body: 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-script: 'Amiri', 'Times New Roman', serif;
+
+  /* مقاسات نصّية متجاوبة */
+  --step--1: clamp(.82rem, .78rem + .2vw, .95rem);
+  --step-0: clamp(1rem, .96rem + .25vw, 1.12rem);
+  --step-1: clamp(1.15rem, 1.05rem + .5vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1.1vw, 2.15rem);
+  --step-3: clamp(2rem, 1.5rem + 2.2vw, 3.1rem);
+  --step-4: clamp(2.6rem, 1.6rem + 5vw, 5.6rem);
+
+  /* تخطيط */
+  --container: 68rem;
+  --container-narrow: 44rem;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --section-space: clamp(4.5rem, 10vw, 9rem);
+
+  --radius: 22px;
+  --radius-sm: 13px;
+
+  --shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, .8);
+  --shadow-md: 0 14px 34px -18px rgba(0, 0, 0, .7);
+  --glow-gold: 0 0 44px rgba(232, 195, 106, .22);
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-soft: cubic-bezier(.4, 0, .2, 1);
+}

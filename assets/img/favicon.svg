@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf0d2"/>
+      <stop offset=".55" stop-color="#e8c36a"/>
+      <stop offset="1" stop-color="#b8912f"/>
+    </linearGradient>
+    <radialGradient id="flame" cx=".5" cy=".72" r=".6">
+      <stop offset="0" stop-color="#fffdf3"/>
+      <stop offset=".38" stop-color="#ffe08a"/>
+      <stop offset=".72" stop-color="#ffab33"/>
+      <stop offset="1" stop-color="#ff6c00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="#070b1c"/>
+  <path d="M32 6L37.93 17.68L50.38 13.62L46.32 26.07L58 32L46.32 37.93L50.38 50.38L37.93 46.32L32 58L26.07 46.32L13.62 50.38L17.68 37.93L6 32L17.68 26.07L13.62 13.62L26.07 17.68Z"
+        fill="url(#gold)" opacity=".95"/>
+  <rect x="30" y="40" width="4" height="16" rx="1.6" fill="#e8c36a"/>
+  <ellipse cx="32" cy="38" rx="5" ry="7.5" fill="url(#flame)"/>
+</svg>

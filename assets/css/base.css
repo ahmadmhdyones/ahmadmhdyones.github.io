@@ -1,0 +1,158 @@
+/* ═══════════════════════════════════════════════════
+   الأساس — تصفير، طبقات الخلفية، الطباعة
+   ═══════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* يمنع أي تجاوز أفقي من إزاحة الصفحة — مهمّ في الاتجاه من اليمين لليسار */
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--text);
+  background-color: var(--ink-800);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, canvas, audio { display: block; max-width: 100%; }
+img { height: auto; }
+
+/* يجب أن يسبق أي `display` نضعه على العناصر المخفيّة بـ hidden */
+[hidden] { display: none !important; }
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+
+a { color: var(--gold-300); text-decoration: none; }
+
+ol, ul { padding: 0; list-style: none; }
+
+::selection { background: var(--gold-300); color: var(--ink-900); }
+
+:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* أيقونات SVG الخطّية — :where() تُبقي الأولوية منخفضة لتسهل الاستثناءات أدناه */
+:where(svg[viewBox="0 0 24 24"]) path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* النجمة الثمانية مملوءة */
+.ornament__star path,
+.envelope__seal path,
+.closing__star path,
+.timeline__node path { fill: currentColor; stroke: none; }
+
+/* ── طبقات الخلفية ───────────────────────────────── */
+
+.bg-stars,
+.bg-pattern,
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-stars { width: 100%; height: 100%; }
+
+.bg-pattern {
+  background-image: url('../img/pattern-arabesque.svg');
+  background-size: 168px 168px;
+  opacity: .11;
+  mask-image: radial-gradient(ellipse 85% 62% at 50% 0%, #000 8%, transparent 72%);
+}
+
+.bg-glow { filter: blur(90px); opacity: .5; }
+
+.bg-glow--one {
+  background: radial-gradient(circle 340px at 78% 8%, rgba(232, 195, 106, .32), transparent 70%);
+}
+
+.bg-glow--two {
+  background: radial-gradient(circle 420px at 12% 62%, rgba(62, 140, 136, .26), transparent 70%);
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── الطباعة ─────────────────────────────────────── */
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+
+p { text-wrap: pretty; }
+
+.txt-script { font-family: var(--font-script); }
+
+/* ── أدوات ───────────────────────────────────────── */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow { max-width: var(--container-narrow); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: .6rem 1.1rem;
+  background: var(--gold-300);
+  color: var(--ink-900);
+  border-radius: 0 0 10px 10px;
+}
+.skip-link:focus { inset-block-start: 0; }
+
+/* شريط التمرير */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--ink-900); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--gold-500), var(--gold-300));
+    border-radius: 99px;
+    border: 2px solid var(--ink-900);
+  }
+}

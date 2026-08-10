@@ -1,0 +1,15 @@
+# نظام التشغيل
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# المحرّرات
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# مؤقّتات
+node_modules/
+*.log
+.cache/
