@@ -28,18 +28,21 @@ export function initGallery(memories = []) {
     // إن لم تكن الصورة موجودة بعد، تُعرض صورة بديلة أنيقة
     img.addEventListener('error', () => { img.src = PLACEHOLDER; }, { once: true });
 
+    const hasCaption = Boolean(item.title || item.note);
+
     const card = el('button', {
       type: 'button',
       class: `memory reveal${item.featured ? ' memory--featured' : ''}`,
-      'aria-label': `افتح الذكرى: ${item.title || ''}`,
+      'aria-label': item.title ? `افتح الذكرى: ${item.title}` : 'افتح الصورة',
       dataset: { index: String(i) },
     }, [
       img,
-      el('span', { class: 'memory__veil', 'aria-hidden': 'true' }),
-      el('span', { class: 'memory__caption' }, [
+      // التعبئة الداكنة أسفل الصورة لا معنى لها بلا تعليق
+      hasCaption ? el('span', { class: 'memory__veil', 'aria-hidden': 'true' }) : null,
+      hasCaption ? el('span', { class: 'memory__caption' }, [
         el('span', { class: 'memory__title', text: item.title || '' }),
         el('span', { class: 'memory__note', text: item.note || '' }),
-      ]),
+      ]) : null,
     ]);
 
     card.addEventListener('click', () => open(i));

@@ -1,302 +1,481 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>كل عام وأنت بخير — أحمد البارودي</title>
-  <meta name="description" content="صفحة احتفال بعيد ميلاد أحمد البارودي: شموع تُطفأ، ذكريات، رسالة، ودعوات من القلب.">
-  <meta name="theme-color" content="#070B1C">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <title>كل عام وأنت بخير — أحمد البارودي</title>
+    <meta
+      name="description"
+      content="صفحة احتفال بعيد ميلاد أحمد البارودي: شموع تُطفأ، ذكريات، رسالة، ودعوات من القلب."
+    />
+    <meta name="theme-color" content="#070B1C" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="كل عام وأنت بخير — أحمد البارودي">
-  <meta property="og:description" content="ذكريات ودعوات وأمنيات… بمناسبة عيد ميلاد أحمد البارودي.">
-  <meta property="og:image" content="assets/img/og-cover.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="كل عام وأنت بخير — أحمد البارودي" />
+    <meta
+      property="og:description"
+      content="ذكريات ودعوات وأمنيات… بمناسبة عيد ميلاد أحمد البارودي."
+    />
+    <meta property="og:image" content="assets/img/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300..800&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300..800&family=Reem+Kufi:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
-</head>
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/animations.css" />
+  </head>
 
-<body>
-  <!-- ═══ طبقات الخلفية ═══ -->
-  <canvas class="bg-stars" aria-hidden="true"></canvas>
-  <div class="bg-pattern" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
-  <canvas class="confetti-canvas" aria-hidden="true"></canvas>
+  <body>
+    <!-- ═══ طبقات الخلفية ═══ -->
+    <canvas class="bg-stars" aria-hidden="true"></canvas>
+    <div class="bg-pattern" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+    <canvas class="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- ═══ شاشة التحضير ═══
+    <!-- ═══ شاشة التحضير ═══
        تبدأ مخفيّة، ولا يُظهرها إلا JavaScript — فلو تعطّل السكربت
        ظهرت الصفحة كاملة بلا بوّابة تحجبها. -->
-  <div class="preloader" data-preloader hidden role="dialog" aria-modal="true" aria-label="تحضير الصفحة">
-    <div class="preloader__inner">
-      <svg class="preloader__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"/></svg>
+    <div
+      class="preloader"
+      data-preloader
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="تحضير الصفحة"
+    >
+      <div class="preloader__inner">
+        <svg class="preloader__star" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"
+          />
+        </svg>
 
-      <p class="preloader__eyebrow">بمناسبة عيد ميلاد</p>
-      <p class="preloader__name">أحمد البارودي</p>
+        <p class="preloader__eyebrow">بمناسبة عيد ميلاد</p>
+        <p class="preloader__name">أحمد البارودي</p>
 
-      <div class="preloader__bar" data-preloader-bar aria-hidden="true"><span></span></div>
-      <p class="preloader__status" data-preloader-status aria-live="polite">جارٍ التحضير…</p>
-
-      <button class="btn btn--gold preloader__btn" type="button" data-preloader-start hidden>
-        ابدأ الاحتفال 🎉
-      </button>
-      <p class="preloader__note">الضغط يبدأ النشيد — المتصفّحات لا تسمح بتشغيل الصوت من تلقاء نفسه.</p>
-    </div>
-  </div>
-
-  <a class="skip-link" href="#memories">تجاوز إلى الذكريات</a>
-
-  <!-- ═══ الغلاف ═══ -->
-  <header class="hero" id="top">
-    <div class="container hero__inner">
-      <p class="hero__eyebrow reveal">بمناسبة عيد ميلاد</p>
-
-      <!-- ملاحظة: لا تُقسّم النص العربي إلى حروف داخل عناصر منفصلة — ذلك يفكّ اتصال الحروف.
-           التحريك يتم على السطر كاملًا. -->
-      <h1 class="hero__name reveal" data-name>أحمد البارودي</h1>
-
-      <p class="hero__blessing reveal">كلُّ عامٍ وأنتَ بخير</p>
-      <p class="hero__tagline reveal" data-tagline></p>
-
-      <div class="ornament reveal" aria-hidden="true">
-        <span class="ornament__line"></span>
-        <svg class="ornament__star" viewBox="0 0 24 24"><path d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"/></svg>
-        <span class="ornament__line"></span>
-      </div>
-
-      <!-- العدّاد -->
-      <section class="countdown reveal" data-countdown aria-live="polite">
-        <p class="countdown__label" data-countdown-label>باقٍ حتى يومك الجميل</p>
-        <div class="countdown__grid" data-countdown-grid>
-          <div class="countdown__cell"><span class="countdown__num" data-cd="days">٠</span><span class="countdown__unit">يوم</span></div>
-          <div class="countdown__cell"><span class="countdown__num" data-cd="hours">٠</span><span class="countdown__unit">ساعة</span></div>
-          <div class="countdown__cell"><span class="countdown__num" data-cd="minutes">٠</span><span class="countdown__unit">دقيقة</span></div>
-          <div class="countdown__cell"><span class="countdown__num" data-cd="seconds">٠</span><span class="countdown__unit">ثانية</span></div>
+        <div class="preloader__bar" data-preloader-bar aria-hidden="true">
+          <span></span>
         </div>
-        <p class="countdown__today" data-countdown-today hidden>🎉 اليومَ هو اليوم — كلُّ عامٍ وأنتَ بخير يا أحمد</p>
+        <p class="preloader__status" data-preloader-status aria-live="polite">
+          جارٍ التحضير…
+        </p>
+
+        <button
+          class="btn btn--gold preloader__btn"
+          type="button"
+          data-preloader-start
+          hidden
+        >
+          ابدأ الاحتفال 🎉
+        </button>
+        <p class="preloader__note">
+          الضغط يبدأ النشيد — المتصفّحات لا تسمح بتشغيل الصوت من تلقاء نفسه.
+        </p>
+      </div>
+    </div>
+
+    <a class="skip-link" href="#memories">تجاوز إلى الذكريات</a>
+
+    <!-- ═══ الغلاف ═══ -->
+    <header class="hero" id="top">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow reveal">بمناسبة عيد ميلاد</p>
+
+        <!-- ملاحظة: لا تُقسّم النص العربي إلى حروف داخل عناصر منفصلة — ذلك يفكّ اتصال الحروف.
+           التحريك يتم على السطر كاملًا. -->
+        <h1 class="hero__name reveal" data-name>أحمد البارودي</h1>
+
+        <p class="hero__blessing reveal">كلُّ عامٍ وأنتَ بخير</p>
+        <p class="hero__tagline reveal" data-tagline></p>
+
+        <div class="ornament reveal" aria-hidden="true">
+          <span class="ornament__line"></span>
+          <svg class="ornament__star" viewBox="0 0 24 24">
+            <path
+              d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"
+            />
+          </svg>
+          <span class="ornament__line"></span>
+        </div>
+
+        <!-- العدّاد -->
+        <section class="countdown reveal" data-countdown aria-live="polite">
+          <p class="countdown__label" data-countdown-label>
+            باقٍ حتى يومك الجميل
+          </p>
+          <div class="countdown__grid" data-countdown-grid>
+            <div class="countdown__cell">
+              <span class="countdown__num" data-cd="days">٠</span
+              ><span class="countdown__unit">يوم</span>
+            </div>
+            <div class="countdown__cell">
+              <span class="countdown__num" data-cd="hours">٠</span
+              ><span class="countdown__unit">ساعة</span>
+            </div>
+            <div class="countdown__cell">
+              <span class="countdown__num" data-cd="minutes">٠</span
+              ><span class="countdown__unit">دقيقة</span>
+            </div>
+            <div class="countdown__cell">
+              <span class="countdown__num" data-cd="seconds">٠</span
+              ><span class="countdown__unit">ثانية</span>
+            </div>
+          </div>
+          <p class="countdown__today" data-countdown-today hidden>
+            🎉 اليومَ هو اليوم — كلُّ عامٍ وأنتَ بخير يا أحمد
+          </p>
+        </section>
+
+        <a class="scroll-cue" href="#cake" aria-label="انزل إلى الكعكة">
+          <span>انزل قليلًا</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v14m0 0l-6-6m6 6l6-6" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ═══ الكعكة والشموع ═══ -->
+      <section class="section section--cake" id="cake">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="section__eyebrow">اللحظة الأولى</p>
+            <h2 class="section__title">أطفئ الشموع</h2>
+            <p class="section__sub">اضغط على كلِّ شمعة… أو انفخ بصوتك!!!</p>
+          </div>
+
+          <div class="cake-stage reveal">
+            <div class="cake" data-cake>
+              <div
+                class="cake__candles"
+                data-candles
+                role="group"
+                aria-label="شموع الكعكة"
+              ></div>
+              <div class="cake__tier cake__tier--top">
+                <span class="cake__drip" aria-hidden="true"></span>
+              </div>
+              <div class="cake__tier cake__tier--bottom">
+                <span class="cake__drip" aria-hidden="true"></span>
+                <span class="cake__band" aria-hidden="true"></span>
+                <span class="cake__age" data-age aria-hidden="true"></span>
+              </div>
+              <div class="cake__plate" aria-hidden="true"></div>
+            </div>
+
+            <div class="cake__controls">
+              <button class="btn btn--ghost" type="button" data-blow-mic>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"
+                  />
+                </svg>
+                <span data-blow-mic-label>انفخ بالميكروفون</span>
+              </button>
+              <button class="btn btn--ghost" type="button" data-relight hidden>
+                أعِد إشعالها
+              </button>
+            </div>
+
+            <p class="cake__hint" data-cake-hint aria-live="polite">
+              بقيت <span data-candles-left>٠</span> شموع…
+            </p>
+            <p class="cake__wish" data-cake-done hidden>
+              عشتَ وعاشَ مَن يُحبّك 🤍<br /><span>أمنيتُك في طريقها إليك.</span>
+            </p>
+          </div>
+        </div>
       </section>
 
-      <a class="scroll-cue" href="#cake" aria-label="انزل إلى الكعكة">
-        <span>انزل قليلًا</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6"/></svg>
+      <!-- ═══ الرسالة ═══ -->
+      <section class="section section--letter" id="letter">
+        <div class="container container--narrow">
+          <div class="section__head reveal">
+            <p class="section__eyebrow">بينك وبيني</p>
+            <h2 class="section__title">رسالةٌ إليك</h2>
+          </div>
+
+          <div class="letter reveal" data-letter>
+            <button
+              class="envelope"
+              type="button"
+              data-envelope
+              aria-expanded="false"
+              aria-controls="letter-body"
+            >
+              <span class="envelope__flap" aria-hidden="true"></span>
+              <span class="envelope__body" aria-hidden="true"></span>
+              <span class="envelope__seal" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"
+                  />
+                </svg>
+              </span>
+              <span class="envelope__cta">اضغط لتفتحها</span>
+            </button>
+
+            <article
+              class="letter__body card"
+              id="letter-body"
+              data-letter-body
+              hidden
+              tabindex="-1"
+            >
+              <div class="letter__text" data-letter-text></div>
+              <p class="letter__sign" data-letter-sign></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ الذكريات ═══ -->
+      <section class="section section--memories" id="memories">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="section__eyebrow">أرشيف القلب</p>
+            <h2 class="section__title">ذكريات</h2>
+            <p class="section__sub">لحظاتٌ صغيرة… لكنها لا تُنسى.</p>
+          </div>
+          <div class="gallery" data-gallery></div>
+        </div>
+      </section>
+
+      <!-- ═══ الدعوات ═══ -->
+      <section class="section section--duas" id="duas">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="section__eyebrow">من القلب</p>
+            <h2 class="section__title">دعواتي لك</h2>
+            <p class="section__sub">
+              دعواتٌ صادقة… أرجو أن يكتبها الله لك كلَّها.
+            </p>
+          </div>
+
+          <div class="duas" data-duas></div>
+        </div>
+      </section>
+
+      <!-- ═══ المشاركة ═══ -->
+      <section class="section section--share" id="share">
+        <div class="container container--narrow">
+          <div class="section__head reveal">
+            <p class="section__eyebrow">انشر الفرحة</p>
+            <h2 class="section__title">شارِك الصفحة</h2>
+            <p class="section__sub">
+              أرسلها إلى من يُحبّه… فالفرحة تكبر حين تُقسَّم.
+            </p>
+          </div>
+
+          <div class="share reveal">
+            <div class="share__grid" data-share-grid>
+              <a
+                class="share__btn share__btn--whatsapp"
+                data-share-to="whatsapp"
+                href="#"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.8A8.5 8.5 0 1 1 21 11.5z"
+                  />
+                  <path
+                    d="M8.8 8.4c.3-.7.6-.6.9-.6h.5c.2 0 .4 0 .6.5l.7 1.7c.1.3 0 .5-.1.7l-.4.5c-.1.2-.2.3 0 .6a6 6 0 0 0 2.7 2.3c.3.1.5.1.7-.1l.5-.6c.2-.2.4-.2.6-.1l1.6.8c.4.2.4.4.4.6a2 2 0 0 1-1.4 1.4c-.7.2-2 .1-4-1.2a9 9 0 0 1-3.2-3.7c-.4-1-.4-2.2-.1-2.8z"
+                  />
+                </svg>
+                <span>واتساب</span>
+              </a>
+
+              <a
+                class="share__btn share__btn--telegram"
+                data-share-to="telegram"
+                href="#"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M21.5 4.3 2.9 11.4c-.7.3-.7.8.1 1l4.4 1.4 1.7 5.1c.2.6.5.7.9.3l2.4-2.2 4.6 3.4c.6.4 1 .2 1.2-.5l3-13.9c.2-.8-.3-1.2-1.7-.7z"
+                  />
+                  <path d="M7.4 13.8 16.8 8l-6.6 6.2-.3 3.6z" />
+                </svg>
+                <span>تيليجرام</span>
+              </a>
+
+              <a
+                class="share__btn share__btn--x"
+                data-share-to="x"
+                href="#"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4l7.5 9.6L4.4 20M20 20l-7.6-9.7L19.6 4" />
+                </svg>
+                <span>إكس</span>
+              </a>
+
+              <button class="share__btn" type="button" data-share-to="copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 9h10v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z" />
+                  <path d="M15 6V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9" />
+                </svg>
+                <span>نسخ الرابط</span>
+              </button>
+
+              <button
+                class="share__btn"
+                type="button"
+                data-share-to="native"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 15V3m0 0L8 7m4-4l4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+                  />
+                </svg>
+                <span>مشاركة…</span>
+              </button>
+            </div>
+
+            <p class="share__link">
+              <span class="share__url" data-share-url></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ الختام ═══ -->
+      <section class="section section--closing" id="closing">
+        <div class="container container--narrow">
+          <div class="closing card card--corners reveal">
+            <span class="closing__glow" aria-hidden="true"></span>
+
+            <svg class="closing__star" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"
+              />
+            </svg>
+
+            <p class="closing__age" data-closing-age></p>
+            <p class="closing__line" data-closing></p>
+
+            <div class="ornament ornament--sm" aria-hidden="true">
+              <span class="ornament__line"></span>
+              <svg class="ornament__star" viewBox="0 0 24 24">
+                <path
+                  d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"
+                />
+              </svg>
+              <span class="ornament__line"></span>
+            </div>
+
+            <p class="closing__dua">
+              اللهم اجعل ما بقي من عمره خيرًا مما مضى، وآخِر أيامه أحسنها.
+            </p>
+            <p class="closing__sign" data-closing-sign></p>
+
+            <div class="closing__actions">
+              <button class="btn btn--gold" type="button" data-celebrate>
+                احتفل مرّة أخرى 🎊
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="footer__made">
+          صُنعت بمحبّة <span aria-hidden="true">🤍</span>
+          <span data-footer-from></span>
+        </p>
+        <p class="footer__year" data-footer-year></p>
+      </div>
+    </footer>
+
+    <!-- ═══ عناصر عائمة ═══ -->
+    <div class="floating">
+      <button class="fab" type="button" data-music aria-pressed="false" hidden>
+        <svg class="fab__on" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3M19 16a3 3 0 1 1-3-3" />
+        </svg>
+        <span class="sr-only">تشغيل/إيقاف الموسيقى</span>
+      </button>
+      <a class="fab" href="#top" data-to-top>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20V6m0 0l-6 6m6-6l6 6" />
+        </svg>
+        <span class="sr-only">إلى الأعلى</span>
       </a>
     </div>
-  </header>
 
-  <main>
-    <!-- ═══ الكعكة والشموع ═══ -->
-    <section class="section section--cake" id="cake">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="section__eyebrow">اللحظة الأولى</p>
-          <h2 class="section__title">أطفئ الشموع</h2>
-          <p class="section__sub">اضغط على كلِّ شمعة… أو انفخ بصوتك، وتمنَّ ما تشاء.</p>
-        </div>
-
-        <div class="cake-stage reveal">
-          <div class="cake" data-cake>
-            <div class="cake__candles" data-candles role="group" aria-label="شموع الكعكة"></div>
-            <div class="cake__tier cake__tier--top">
-              <span class="cake__drip" aria-hidden="true"></span>
-            </div>
-            <div class="cake__tier cake__tier--bottom">
-              <span class="cake__drip" aria-hidden="true"></span>
-              <span class="cake__band" aria-hidden="true"></span>
-              <span class="cake__age" data-age aria-hidden="true"></span>
-            </div>
-            <div class="cake__plate" aria-hidden="true"></div>
-          </div>
-
-          <div class="cake__controls">
-            <button class="btn btn--ghost" type="button" data-blow-mic>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-              <span data-blow-mic-label>انفخ بالميكروفون</span>
-            </button>
-            <button class="btn btn--ghost" type="button" data-relight hidden>أعِد إشعالها</button>
-          </div>
-
-          <p class="cake__hint" data-cake-hint aria-live="polite">بقيت <span data-candles-left>٠</span> شموع…</p>
-          <p class="cake__wish" data-cake-done hidden>عشتَ وعاشَ مَن يُحبّك 🤍<br><span>أمنيتُك في طريقها إليك.</span></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ الرسالة ═══ -->
-    <section class="section section--letter" id="letter">
-      <div class="container container--narrow">
-        <div class="section__head reveal">
-          <p class="section__eyebrow">بينك وبيني</p>
-          <h2 class="section__title">رسالةٌ إليك</h2>
-        </div>
-
-        <div class="letter reveal" data-letter>
-          <button class="envelope" type="button" data-envelope aria-expanded="false" aria-controls="letter-body">
-            <span class="envelope__flap" aria-hidden="true"></span>
-            <span class="envelope__body" aria-hidden="true"></span>
-            <span class="envelope__seal" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"/></svg>
-            </span>
-            <span class="envelope__cta">اضغط لتفتحها</span>
-          </button>
-
-          <article class="letter__body card" id="letter-body" data-letter-body hidden tabindex="-1">
-            <div class="letter__text" data-letter-text></div>
-            <p class="letter__sign" data-letter-sign></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ الذكريات ═══ -->
-    <section class="section section--memories" id="memories">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="section__eyebrow">أرشيف القلب</p>
-          <h2 class="section__title">ذكريات</h2>
-          <p class="section__sub">لحظاتٌ صغيرة… لكنها لا تُنسى.</p>
-        </div>
-        <div class="gallery" data-gallery></div>
-      </div>
-    </section>
-
-    <!-- ═══ الدعوات ═══ -->
-    <section class="section section--duas" id="duas">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="section__eyebrow">من القلب</p>
-          <h2 class="section__title">دعواتي لك</h2>
-          <p class="section__sub">دعواتٌ صادقة… أرجو أن يكتبها الله لك كلَّها.</p>
-        </div>
-
-        <div class="duas" data-duas></div>
-      </div>
-    </section>
-
-    <!-- ═══ المشاركة ═══ -->
-    <section class="section section--share" id="share">
-      <div class="container container--narrow">
-        <div class="section__head reveal">
-          <p class="section__eyebrow">انشر الفرحة</p>
-          <h2 class="section__title">شارِك الصفحة</h2>
-          <p class="section__sub">أرسلها إلى من يُحبّه… فالفرحة تكبر حين تُقسَّم.</p>
-        </div>
-
-        <div class="share reveal">
-          <div class="share__grid" data-share-grid>
-            <a class="share__btn share__btn--whatsapp" data-share-to="whatsapp" href="#" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.8A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.4c.3-.7.6-.6.9-.6h.5c.2 0 .4 0 .6.5l.7 1.7c.1.3 0 .5-.1.7l-.4.5c-.1.2-.2.3 0 .6a6 6 0 0 0 2.7 2.3c.3.1.5.1.7-.1l.5-.6c.2-.2.4-.2.6-.1l1.6.8c.4.2.4.4.4.6a2 2 0 0 1-1.4 1.4c-.7.2-2 .1-4-1.2a9 9 0 0 1-3.2-3.7c-.4-1-.4-2.2-.1-2.8z"/></svg>
-              <span>واتساب</span>
-            </a>
-
-            <a class="share__btn share__btn--telegram" data-share-to="telegram" href="#" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.4c-.7.3-.7.8.1 1l4.4 1.4 1.7 5.1c.2.6.5.7.9.3l2.4-2.2 4.6 3.4c.6.4 1 .2 1.2-.5l3-13.9c.2-.8-.3-1.2-1.7-.7z"/><path d="M7.4 13.8 16.8 8l-6.6 6.2-.3 3.6z"/></svg>
-              <span>تيليجرام</span>
-            </a>
-
-            <a class="share__btn share__btn--x" data-share-to="x" href="#" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7.5 9.6L4.4 20M20 20l-7.6-9.7L19.6 4"/></svg>
-              <span>إكس</span>
-            </a>
-
-            <button class="share__btn" type="button" data-share-to="copy">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"/><path d="M15 6V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9"/></svg>
-              <span>نسخ الرابط</span>
-            </button>
-
-            <button class="share__btn" type="button" data-share-to="native" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
-              <span>مشاركة…</span>
-            </button>
-          </div>
-
-          <p class="share__link">
-            <span class="share__url" data-share-url></span>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ الختام ═══ -->
-    <section class="section section--closing" id="closing">
-      <div class="container container--narrow">
-        <div class="closing card card--corners reveal">
-          <span class="closing__glow" aria-hidden="true"></span>
-
-          <svg class="closing__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"/></svg>
-
-          <p class="closing__age" data-closing-age></p>
-          <p class="closing__line" data-closing></p>
-
-          <div class="ornament ornament--sm" aria-hidden="true">
-            <span class="ornament__line"></span>
-            <svg class="ornament__star" viewBox="0 0 24 24"><path d="M12 .5L14.53 5.9L20.13 3.87L18.1 9.47L23.5 12L18.1 14.53L20.13 20.13L14.53 18.1L12 23.5L9.47 18.1L3.87 20.13L5.9 14.53L.5 12L5.9 9.47L3.87 3.87L9.47 5.9Z"/></svg>
-            <span class="ornament__line"></span>
-          </div>
-
-          <p class="closing__dua">اللهم اجعل ما بقي من عمره خيرًا مما مضى، وآخِر أيامه أحسنها.</p>
-          <p class="closing__sign" data-closing-sign></p>
-
-          <div class="closing__actions">
-            <button class="btn btn--gold" type="button" data-celebrate>احتفل مرّة أخرى 🎊</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p class="footer__made">صُنعت بمحبّة <span aria-hidden="true">🤍</span> <span data-footer-from></span></p>
-      <p class="footer__year" data-footer-year></p>
+    <!-- ═══ معرض الصور (Lightbox) ═══ -->
+    <div
+      class="lightbox"
+      data-lightbox
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="عرض الصورة"
+    >
+      <button
+        class="lightbox__close"
+        type="button"
+        data-lb-close
+        aria-label="إغلاق"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <button
+        class="lightbox__nav lightbox__nav--prev"
+        type="button"
+        data-lb-prev
+        aria-label="الصورة السابقة"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" data-lb-img alt="" />
+        <figcaption class="lightbox__caption">
+          <span class="lightbox__title" data-lb-title></span>
+          <span class="lightbox__meta" data-lb-meta></span>
+        </figcaption>
+      </figure>
+      <button
+        class="lightbox__nav lightbox__nav--next"
+        type="button"
+        data-lb-next
+        aria-label="الصورة التالية"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+      </button>
     </div>
-  </footer>
 
-  <!-- ═══ عناصر عائمة ═══ -->
-  <div class="floating">
-    <button class="fab" type="button" data-music aria-pressed="false" hidden>
-      <svg class="fab__on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3M19 16a3 3 0 1 1-3-3"/></svg>
-      <span class="sr-only">تشغيل/إيقاف الموسيقى</span>
-    </button>
-    <a class="fab" href="#top" data-to-top>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6m0 0l-6 6m6-6l6 6"/></svg>
-      <span class="sr-only">إلى الأعلى</span>
-    </a>
-  </div>
+    <div class="toast" data-toast hidden aria-live="polite"></div>
 
-  <!-- ═══ معرض الصور (Lightbox) ═══ -->
-  <div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
-    <button class="lightbox__close" type="button" data-lb-close aria-label="إغلاق">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="الصورة السابقة">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-    <figure class="lightbox__figure">
-      <img class="lightbox__img" data-lb-img alt="">
-      <figcaption class="lightbox__caption">
-        <span class="lightbox__title" data-lb-title></span>
-        <span class="lightbox__meta" data-lb-meta></span>
-      </figcaption>
-    </figure>
-    <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="الصورة التالية">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-    </button>
-  </div>
+    <audio data-audio loop preload="none"></audio>
 
-  <div class="toast" data-toast hidden aria-live="polite"></div>
-
-  <audio data-audio loop preload="none"></audio>
-
-  <script type="module" src="assets/js/main.js"></script>
-</body>
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
 </html>

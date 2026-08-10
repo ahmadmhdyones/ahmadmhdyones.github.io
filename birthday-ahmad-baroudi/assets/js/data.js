@@ -44,21 +44,44 @@ export const CONFIG = {
   letterSign: '— أخوك أحمد',        // ✏️
 
   // ── الذكريات (الصور) ──────────────────────────────────────
-  // ✏️ التعليقات أدناه عامّة — استبدلها بالقصّة الحقيقية لكل صورة.
-  //    featured: true تجعل الصورة تأخذ مساحة ٢×٢ في الشبكة.
+  // ٣٣ صورة مرتّبة زمنيًا (أيار ٢٠٢٤ ← حزيران ٢٠٢٦). التواريخ مأخوذة من الصور نفسها.
+  // ✏️ title و note فارغان عمدًا: اكتب عنوانًا لأي صورة لها قصّة، واتركها فارغة
+  //    فتظهر الصورة وحدها بلا تعليق (والتاريخ يظهر في العارض على أي حال).
+  //    featured: true تجعل الصورة تأخذ مساحة ٢×٢. لحذف صورة: احذف سطرها.
   memories: [
-    { src: 'assets/img/photos/01.jpg', title: 'مع الأحبّة',      note: 'وجوهٌ لا تغيب',            date: '', featured: true },
-    { src: 'assets/img/photos/02.jpg', title: 'ليلةٌ جميلة',      note: 'فرحٌ يجمع القلوب',         date: '' },
-    { src: 'assets/img/photos/03.jpg', title: 'الشلّة',           note: 'كلُّنا هنا',               date: '' },
-    { src: 'assets/img/photos/04.jpg', title: 'صفٌّ واحد',        note: 'كتفًا إلى كتف',            date: '' },
-    { src: 'assets/img/photos/05.jpg', title: 'حول الطاولة',      note: 'حديثٌ لا ينتهي',           date: '' },
-    { src: 'assets/img/photos/06.jpg', title: 'جلسةٌ هادئة',      note: 'أبسطُ الأوقات أجملُها',    date: '' },
-    { src: 'assets/img/photos/07.jpg', title: 'أنا وأنت',         note: 'صحبةٌ من القلب',           date: '' },
-    { src: 'assets/img/photos/08.jpg', title: 'لحظة',             note: 'التُقطت على عجل',          date: '' },
-    { src: 'assets/img/photos/09.jpg', title: 'في الطريق',        note: 'خطواتٌ ومشاوير',           date: '' },
-    { src: 'assets/img/photos/10.jpg', title: 'ضحكة',             note: 'بلا سببٍ… وهذا أجملُ ما فيها', date: '' },
-    { src: 'assets/img/photos/11.jpg', title: 'ابتسِم',           note: 'هكذا نحبُّك',              date: '' },
-    { src: 'assets/img/photos/12.jpg', title: 'ونحن معًا',        note: 'وكلُّ عامٍ ونحن معًا',     date: '' },
+    { src: 'assets/img/photos/01.jpg', date: '2024-05-08', title: '', note: '', featured: true },
+    { src: 'assets/img/photos/02.jpg', date: '2024-05-16', title: '', note: '' },
+    { src: 'assets/img/photos/03.jpg', date: '2024-05-18', title: '', note: '' },
+    { src: 'assets/img/photos/04.jpg', date: '2024-05-23', title: '', note: '' },
+    { src: 'assets/img/photos/05.jpg', date: '2024-05-23', title: '', note: '' },
+    { src: 'assets/img/photos/06.jpg', date: '2024-05-24', title: '', note: '' },
+    { src: 'assets/img/photos/07.jpg', date: '2024-06-16', title: '', note: '' },
+    { src: 'assets/img/photos/08.jpg', date: '2024-08-03', title: '', note: '' },
+    { src: 'assets/img/photos/09.jpg', date: '2024-08-19', title: '', note: '' },
+    { src: 'assets/img/photos/10.jpg', date: '2024-09-03', title: '', note: '' },
+    { src: 'assets/img/photos/11.jpg', date: '2024-09-07', title: '', note: '' },
+    { src: 'assets/img/photos/12.jpg', date: '2024-09-07', title: '', note: '' },
+    { src: 'assets/img/photos/13.jpg', date: '2024-09-15', title: '', note: '' },
+    { src: 'assets/img/photos/14.jpg', date: '2024-10-21', title: '', note: '' },
+    { src: 'assets/img/photos/15.jpg', date: '2024-10-22', title: '', note: '' },
+    { src: 'assets/img/photos/16.jpg', date: '2024-10-23', title: '', note: '' },
+    { src: 'assets/img/photos/17.jpg', date: '2024-10-25', title: '', note: '' },
+    { src: 'assets/img/photos/18.jpg', date: '2025-04-19', title: '', note: '' },
+    { src: 'assets/img/photos/19.jpg', date: '2025-06-01', title: '', note: '' },
+    { src: 'assets/img/photos/20.jpg', date: '2026-02-16', title: '', note: '' },
+    { src: 'assets/img/photos/21.jpg', date: '2026-02-17', title: '', note: '' },
+    { src: 'assets/img/photos/22.jpg', date: '2026-02-25', title: '', note: '' },
+    { src: 'assets/img/photos/23.jpg', date: '2026-03-05', title: '', note: '' },
+    { src: 'assets/img/photos/24.jpg', date: '2026-03-28', title: '', note: '' },
+    { src: 'assets/img/photos/25.jpg', date: '2026-03-28', title: '', note: '' },
+    { src: 'assets/img/photos/26.jpg', date: '2026-03-28', title: '', note: '' },
+    { src: 'assets/img/photos/27.jpg', date: '2026-03-31', title: '', note: '' },
+    { src: 'assets/img/photos/28.jpg', date: '2026-03-31', title: '', note: '' },
+    { src: 'assets/img/photos/29.jpg', date: '2026-06-28', title: '', note: '' },
+    { src: 'assets/img/photos/30.jpg', date: '2026-06-28', title: '', note: '' },
+    { src: 'assets/img/photos/31.jpg', date: '2026-06-28', title: '', note: '' },
+    { src: 'assets/img/photos/32.jpg', date: '2026-06-28', title: '', note: '' },
+    { src: 'assets/img/photos/33.jpg', date: '', title: '', note: '' },
   ],
 
   // ── الدعوات ───────────────────────────────────────────────
