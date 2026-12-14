@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan your mentoring session</title>
+<meta name="description" content="A step-by-step planner for a 45-minute one-to-one developer career mentoring call. A mentee picks a language, first session or follow-up, their level and goals, up to three topics and how to use the time, then copies a ready text and opens the booking page. Dark plum page with a 45-minute ring that fills as activities are picked, in English or Arabic.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--card:#26172d;--line:#3d2a46;--ink:#fff;--mute:#cdbfd6;--rose:#ff8fa3;--dusk:#8f7aa8;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+[dir=rtl] body,[dir=rtl] button,[dir=rtl] input,[dir=rtl] textarea{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+h1,h2{font-family:"Inter Tight","IBM Plex Sans Arabic",sans-serif;font-weight:300;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,58px)}h2{font-size:clamp(28px,4.4vw,42px)}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.3;font-family:"IBM Plex Sans Arabic",sans-serif}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:start}
+header{grid-column:1/-1;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:600;letter-spacing:.01em}.brand span{color:var(--rose)}
+.lang{display:flex;gap:4px;background:var(--card);border-radius:999px;padding:4px}
+.lang button{border:0;background:none;border-radius:999px;min-height:36px;padding:0 14px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;font-weight:600}
+.prog{grid-column:1/-1;display:flex;gap:6px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--rose);transform:scaleX(var(--f,0));transform-origin:left;transition:transform .5s var(--ease)}
+[dir=rtl] .prog i::after{transform-origin:right}
+main{position:relative;min-height:420px}
+.step{animation:in .45s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--d,1)*40px))}to{opacity:1;transform:none}}
+.kicker{color:var(--rose);font-weight:500;margin-bottom:10px}
+.lead{color:var(--mute);font-size:17px;max-width:60ch;margin-top:14px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:28px}
+.big button{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:120px;display:grid;gap:6px;align-content:start;transition:transform .2s var(--ease),border-color .2s,background .2s}
+.big button:hover{transform:translateY(-2px);border-color:var(--dusk)}
+.big button[aria-pressed=true]{border-color:var(--rose);background:#3a1f35}
+.big b{font-family:"Inter Tight","IBM Plex Sans Arabic",sans-serif;font-weight:500;font-size:22px}
+.big small{color:var(--mute);font-size:15px}
+.q{margin-top:26px}.q>label,.q>.lab{display:block;font-weight:600;margin-bottom:10px}
+.q .hint{color:var(--mute);font-size:14px;font-weight:400;margin-inline-start:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:8px 16px;text-align:start;transition:transform .15s var(--ease),background .2s,border-color .2s}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#1a0f1f;font-weight:500;animation:pop .25s var(--ease)}
+.chip:disabled{opacity:.4;cursor:default}
+.chip .st{color:var(--rose);margin-inline-start:6px}.chip[aria-pressed=true] .st{color:#1a0f1f}
+@keyframes pop{50%{transform:scale(1.05)}}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.grp{margin-top:22px}.grp h3{font-size:14px;color:var(--mute);font-weight:500;margin:0 0 8px}
+.count{color:var(--mute);margin-top:10px}.count b{color:var(--rose)}
+.rows{display:grid;gap:8px;margin-top:24px}
+.row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;text-align:start;width:100%;transition:border-color .2s,background .2s}
+.row[aria-pressed=true]{border-color:var(--rose);background:#331b31}
+.row{border-inline-start-width:5px}
+.row[aria-pressed=true]{border-inline-start-color:var(--c)}
+.row .dot{width:24px;height:24px;border-radius:7px;flex:none;border:2px solid var(--dusk);display:grid;place-items:center}
+.row[aria-pressed=true] .dot{border-color:var(--c);background:var(--c)}
+.row[aria-pressed=true] .dot::after{content:"✓";color:#1a0f1f;font-weight:700;font-size:15px;font-style:normal}
+.row span{flex:1}.row span b{display:block;font-weight:500}.row span small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.row[aria-pressed=false] span b{color:var(--mute)}
+.row em{font-style:normal;font-size:14px;white-space:nowrap;padding:4px 12px;border-radius:999px;background:var(--line);color:var(--mute);font-variant-numeric:tabular-nums}
+.row[aria-pressed=true] em{background:var(--c);color:#1a0f1f;font-weight:600}
+.recbox{margin-top:22px;width:100%;display:flex;align-items:center;gap:14px;text-align:start;border:1px dashed var(--dusk);background:none;border-radius:16px;padding:14px 16px;min-height:64px;transition:background .2s,border-color .2s}
+.recbox:hover{background:var(--card)}
+.recbox .ic{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--card);color:var(--rose);font-size:18px}
+.recbox b{display:block;font-weight:600}.recbox small{display:block;color:var(--mute);font-size:14px}
+.recbox.is{border-style:solid;border-color:var(--rose);background:#331b31;cursor:default}
+.recbox.is .ic{background:var(--rose);color:#1a0f1f}
+.rtag{display:inline-block;margin-inline-start:8px;font-size:12px;font-weight:600;color:var(--rose);border:1px solid var(--rose);border-radius:999px;padding:1px 8px;vertical-align:middle}
+.agenda{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.agenda h3{margin:0 0 12px;font-size:15px;color:var(--rose);font-weight:600}
+.agenda ol{list-style:none;margin:0;padding:0;position:relative}
+.agenda ol::before{content:"";position:absolute;inset-inline-start:52px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.agenda li{display:grid;grid-template-columns:44px 18px minmax(0,1fr);gap:8px;align-items:center;padding:5px 0;font-size:15px}
+.agenda time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;text-align:end}
+.agenda li i{width:12px;height:12px;border-radius:50%;background:var(--c);justify-self:center;position:relative;z-index:1;box-shadow:0 0 0 3px var(--card)}
+.agenda li.end{color:var(--mute)}.agenda li.end i{background:var(--ink)}
+.agenda li.past{color:var(--rose)}.agenda li.past i{background:var(--rose)}
+.agenda .none{color:var(--mute);margin:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ghost{border:1px solid var(--line);background:none;border-radius:999px;min-height:40px;padding:0 16px;color:var(--mute)}
+.warn{color:var(--rose);margin-top:12px;font-weight:500}
+nav{display:flex;gap:12px;margin-top:36px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;min-height:52px;padding:0 26px;font-weight:600;font-size:16px}
+.pri{background:var(--rose);color:#1a0f1f}.pri:disabled{opacity:.45;cursor:default}
+.sec{background:var(--card);border:1px solid var(--line)}
+.skip{margin-inline-start:auto;color:var(--mute);background:none;border:0;text-decoration:underline;min-height:44px}
+aside{position:sticky;top:24px;display:grid;gap:18px;justify-items:center}
+.ring{width:min(100%,340px);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+[dir=rtl] .ring svg{transform:rotate(-90deg) scaleY(-1)}
+.ring circle{fill:none;stroke-width:26}
+.ring .seg{transition:stroke-dasharray .6s var(--ease),stroke-dashoffset .6s var(--ease),opacity .2s,stroke-width .2s;stroke-linecap:butt;cursor:pointer}
+.ring.hl .seg{opacity:.25}.ring.hl .seg.on{opacity:1;stroke-width:32}
+.ring .mid .nm{display:block;font-size:14px;color:var(--ink);max-width:62%;margin:0 auto 4px;line-height:1.25}
+.ring .mid .free{display:block;color:var(--rose);font-size:14px;margin-top:4px}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .mid b{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(48px,9vw,76px);line-height:1}
+.ring .mid small{color:var(--mute)}
+.ring.over .track{stroke:var(--rose);opacity:.35}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:min(100%,340px);font-size:14px;color:var(--mute)}
+.legend li{display:flex}
+.legend button{flex:1;display:flex;gap:10px;align-items:center;border:0;background:none;color:var(--mute);border-radius:10px;padding:6px 10px;min-height:38px;text-align:start;transition:background .2s,color .2s}
+.legend button:hover,.legend button.on-hl{background:var(--card)}
+.legend button[aria-pressed=true]{color:var(--ink)}
+.legend button[aria-pressed=false] span,.legend button[aria-pressed=false] em{opacity:.55}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.legend button[aria-pressed=false] i{background:none;border:2px dashed var(--dusk)}
+.legend span{flex:1}.legend em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lghint{margin:0;width:min(100%,340px);font-size:13px;color:var(--mute)}
+.out{white-space:pre-wrap;background:#120a16;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px;font-size:15px;max-height:340px;overflow:auto}
+.done-note{color:var(--mute);margin-top:12px;font-size:15px}
+.ok{color:var(--rose);font-weight:600;min-height:24px;margin-top:10px}
+.expect{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:30px}
+.expect div{background:var(--card);border-radius:16px;padding:16px 18px}
+.expect h3{margin:0 0 8px;font-size:15px;color:var(--rose);font-weight:600}
+.expect ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:15px;display:grid;gap:4px}
+.how{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;font-size:14px;transition:border-color .3s}
+.how b{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--line);font-size:14px;transition:background .3s}
+.how li.done{border-color:var(--rose)}.how li.done b{background:var(--rose);color:#1a0f1f}
+@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}}
+.cta{margin-top:18px}
+.pv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;padding:10px 12px;border:1px dashed var(--rose);border-radius:12px;font-size:13px;color:var(--mute)}.pv span{width:100%}.pv .chip{min-height:34px;padding:4px 12px;font-size:13px}
+.how.tiles li{padding:0}
+.how .tile{width:100%;display:flex;gap:10px;align-items:center;padding:12px;border:0;background:none;text-align:start;border-radius:14px;min-height:60px;color:inherit;font-size:14px}
+.how .tile:disabled{opacity:.45;cursor:default}
+.how.tiles li:first-child,.how.tiles li.go{background:var(--rose);border-color:var(--rose);color:#1a0f1f;font-weight:600}
+.how.tiles li:first-child b,.how.tiles li.go b{background:#1a0f1f;color:var(--rose)}
+.how.tiles li.go.done{background:var(--card);color:var(--ink);font-weight:400}
+.cta.one{flex-direction:column;align-items:stretch;gap:6px}.btn.wide{width:100%;min-height:58px;font-size:17px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:40px}
+.bbar{position:fixed;inset-inline:0;bottom:0;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom));background:rgba(26,15,31,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:20;display:flex;justify-content:center}.bbar .btn{width:min(100%,520px)}
+main:has(.bbar){padding-bottom:96px}
+.sumc{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}.facts span{background:#3a1f35;border-radius:999px;padding:6px 12px;font-size:14px}
+.tps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}.tps li{display:flex;gap:8px}.tps li::before{content:"◆";color:var(--rose);font-size:11px;line-height:2}
+.sumc details{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.sh b{font-size:17px;font-weight:600}.sh span{background:var(--rose);color:#1a0f1f;font-weight:600;border-radius:999px;padding:3px 12px;font-size:14px;white-space:nowrap}
+.kv{margin:0;display:grid;gap:8px}.kv div{display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr);gap:12px}.kv dt{color:var(--mute);font-size:14px}.kv dd{margin:0}
+.sl{margin-top:18px;color:var(--mute);font-size:13px;font-weight:500}
+.pbar{display:flex;gap:2px;height:10px;border-radius:999px;overflow:hidden;margin-top:8px}.pbar i{display:block}
+.pl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:14px}.pl li{display:flex;align-items:center;gap:10px}.pl li i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}.pl span{flex:1}.pl em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.sumc summary{color:var(--rose);font-weight:500;min-height:40px;display:flex;align-items:center;cursor:pointer}
+.exh{margin:32px 0 12px;font-size:18px;font-weight:600}
+.gk span{background:var(--card);border:1px solid var(--line)}
+.acc{display:grid;gap:10px;margin-top:14px}
+.acc details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.acc details[open]{border-color:var(--dusk)}
+.acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:56px;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";margin-inline-start:auto;color:var(--rose);font-size:22px;line-height:1}
+.acc details[open] summary::after{content:"−"}
+.acc summary em{font-style:normal;color:var(--mute);font-size:13px;background:var(--line);border-radius:999px;padding:1px 8px}
+.acc .ai{font-size:20px}
+.acc ul{margin:0;padding:0 16px 14px;list-style:none;display:grid;gap:8px}
+.acc li{display:flex;gap:10px;color:var(--mute);font-size:15px}.acc li::before{content:"✓";color:var(--rose);font-weight:700}
+footer{grid-column:1/-1;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start}.ring{width:150px}.ring circle{stroke-width:24}.ring .mid b{font-size:40px}.legend{width:100%}main{order:0}}
+@media(max-width:420px){aside{grid-template-columns:minmax(0,1fr);justify-items:center}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Ahmad Yones <span>·</span> Prohelpify</div>
+    <div class="lang" role="group" aria-label="Language"><button id="l_en" data-l="en">English</button><button id="l_ar" data-l="ar">العربية</button></div>
+  </header>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <main id="main" aria-live="polite"><h1>Plan your 45 minutes</h1></main>
+  <aside aria-label="Your 45 minutes">
+    <div class="ring" id="ring"><svg viewBox="0 0 200 200" id="svg"></svg><div class="mid"><small class="nm" id="nm"></small><b id="mins">0</b><small id="minl">of 45 min</small><small class="free" id="free"></small></div></div>
+    <ul class="legend" id="legend"></ul>
+    <p class="lghint" id="lghint"></p>
+  </aside>
+  <footer id="foot"></footer>
+</div>
+<script>
+{
+const BOOK='https://schedule.prohelpify.com/ahmad-yones';
+const COL=['#ff8fa3','#8f7aa8','#ffc2cf','#c9b6e4','#d96b86','#6f5a8c','#ffb3a6','#b48ecf','#f4d0dc','#9d86bb'];
+const T={
+en:{steps:['Start','Session','You','Topics','Time','Details','Ready'],
+ k0:'45-minute one-to-one mentoring',h0:'Plan your 45 minutes with Ahmad',l0:'A few quick choices, about two minutes. At the end you get a short text to paste into the booking form, so we spend the call on what you need.',
+ start:'Start planning',next:'Next',back:'Back',skip:'Skip this',
+ h1:'Is this your first session with me?',fs:'First session',fsd:'We get to know your goals and check your level.',fu:'Follow-up',fud:'We look at your progress and go deeper.',
+ h2:'Tell me about you',lv:'Your level',lvOPh:'For example: team lead, or QA moving into development',stack:'Your main stack',stackPh:'For example: React, TypeScript, Node',yrs:'Years of experience',yrsPh:'For example: 2',goal:'What do you want most?',pick:'pick any',goalO:'Something else, or more about your goal?',goalOPh:'Optional',chg:'What changed since our last session?',chgPh:'What you worked on, what moved, what got stuck',
+ h3:'Pick up to 3 topics',l3:'Optional. Topics marked with a star are the ones I focus on most.',of3:'of 3 picked',
+ h4:'How should we use the time?',l4:'I picked a recommended plan for your session type. Tap any part to add or remove it.',rec:'Recommended',recOn:'You are using my recommended plan',recOff:'Go back to my recommended plan',recFs:'For a first session',recFu:'For a follow-up session',agenda:'Your call, in order',end:'End of the call',endOver:'End, past 45 minutes',over:'That is more than 45 minutes, and that is fine. Ahmad will choose what fits this session and move the rest to a follow-up.',
+ h5:'A few details',cv:'Link to your CV or LinkedIn',opt:'optional',cvPh:'https://',ai:'How do you use AI tools in your work today?',aiPh:'For example: Copilot for tests, ChatGPT for debugging',nt:'Anything else I should know?',
+ h6:'Your session plan is ready',l6:'Three quick steps and you are booked.',s1:'Copy your plan',s2:'Open the booking page',s3:'Paste it where the form asks what will help prepare',see:'See the text you will paste',copyOnly:'Only copy the text',reset:'Start a new plan',more:'What to expect',yp:'Your plan',tps:'Topics',parts:'How we use the time',copyOpen:'Copy and open the booking page',copy:'Copy text',copied:'Copied. Paste it in the booking form.',copiedOpen:'Copied. The booking page opened in a new tab.',fail:'Copy did not work here. Select the text and copy it.',
+ of45:'of 45 min',over45:'over 45 min',empty:'Pick parts to fill the hour',free:'free',tap:'Tap a part to add or remove it. Point at the ring to see each part.',
+ foot:'Nothing you type here leaves this page. Bookings are confirmed by email with a Google Meet link.',
+ o:{type:'Session type',lv:'My level',yrs:'Years of experience',stack:'Main stack',goal:'What I want most',changed:'Since last session',topics:'Topics I would like to cover',plan:'How I would like to use the 45 minutes',cv:'CV or LinkedIn',ai:'How I use AI tools today',notes:'Notes',lang:'Preferred call language',min:'min'},
+ exp:[['Before the call',['Paste this plan in the booking form','Add a CV or LinkedIn link','If your session includes a live skill check, have a code editor open','Bring the 2 or 3 questions that matter most']],
+  ['What you leave with',['An honest estimate of your current level','The 3 gaps to close first','Answers to the questions you brought','A clear view of where AI fits in your career']],
+  ['After the call',['Start on your next steps within a week','Send a short progress update before booking a follow-up','Come back here to plan your follow-up session']],
+  ['What I commit to',['Honest feedback, not just encouragement','A short written list of your next steps after the call','Links to the resources we talk about','Follow-up sessions when you have progress to show']],
+  ['Good to know',['45 minutes on Google Meet','We can talk in Arabic or English','Every booking needs my approval','Book at least 24 hours ahead']]]},
+ar:{steps:['البداية','الجلسة','عنك','المواضيع','الوقت','تفاصيل','جاهز'],
+ k0:'جلسة إرشاد فردية لمدة 45 دقيقة',h0:'خطّط لدقائقك الـ45 مع أحمد',l0:'بضعة اختيارات سريعة، دقيقتان تقريبًا. في النهاية تحصل على نص قصير تلصقه في نموذج الحجز، لنقضي الجلسة فيما تحتاجه فعلًا.',
+ start:'ابدأ التخطيط',next:'التالي',back:'رجوع',skip:'تخطَّ هذه الخطوة',
+ h1:'هل هذه جلستك الأولى معي؟',fs:'الجلسة الأولى',fsd:'نتعرّف على أهدافك ونقيّم مستواك.',fu:'جلسة متابعة',fud:'نراجع تقدّمك ونتعمّق أكثر.',
+ h2:'أخبرني عنك',lv:'مستواك',lvOPh:'مثلًا: قائد فريق، أو من الاختبار إلى التطوير',stack:'تقنياتك الأساسية',stackPh:'مثلًا: React وTypeScript وNode',yrs:'سنوات الخبرة',yrsPh:'مثلًا: 2',goal:'ما الذي تريده أكثر؟',pick:'اختر ما يناسبك',goalO:'هدف آخر، أو تفاصيل أكثر عن هدفك؟',goalOPh:'اختياري',chg:'ما الذي تغيّر منذ جلستنا السابقة؟',chgPh:'ما عملت عليه، وما تقدّم، وما تعثّر',
+ h3:'اختر حتى 3 مواضيع',l3:'اختياري. المواضيع المميّزة بنجمة هي التي أركّز عليها أكثر.',of3:'من 3 مختارة',
+ h4:'كيف نستخدم الوقت؟',l4:'اخترت لك خطة موصى بها حسب نوع جلستك. اضغط على أي جزء لإضافته أو إزالته.',rec:'موصى به',recOn:'أنت تستخدم الخطة التي أوصي بها',recOff:'ارجع إلى الخطة التي أوصي بها',recFs:'للجلسة الأولى',recFu:'لجلسة المتابعة',agenda:'جلستك بالترتيب',end:'نهاية الجلسة',endOver:'النهاية، بعد 45 دقيقة',over:'هذا أكثر من 45 دقيقة، ولا بأس بذلك. سيختار أحمد ما يناسب هذه الجلسة ويؤجّل الباقي إلى جلسة متابعة.',
+ h5:'بعض التفاصيل',cv:'رابط سيرتك الذاتية أو LinkedIn',opt:'اختياري',cvPh:'https://',ai:'كيف تستخدم أدوات الذكاء الاصطناعي في عملك اليوم؟',aiPh:'مثلًا: Copilot للاختبارات وChatGPT لتتبّع الأخطاء',nt:'هل هناك شيء آخر يجب أن أعرفه؟',
+ h6:'خطة جلستك جاهزة',l6:'ثلاث خطوات سريعة ويكتمل حجزك.',s1:'انسخ خطتك',s2:'افتح صفحة الحجز',s3:'الصقها في الحقل الذي يسأل عمّا يساعد في التحضير',see:'اعرض النص الذي ستلصقه',copyOnly:'انسخ النص فقط',reset:'ابدأ خطة جديدة',more:'ماذا تتوقّع',yp:'خطتك',tps:'المواضيع',parts:'كيف نستخدم الوقت',copyOpen:'انسخ وافتح صفحة الحجز',copy:'انسخ النص',copied:'تم النسخ. الصقه في نموذج الحجز.',copiedOpen:'تم النسخ. فُتحت صفحة الحجز في نافذة جديدة.',fail:'لم ينجح النسخ هنا. حدّد النص وانسخه.',
+ of45:'من 45 دقيقة',over45:'أكثر من 45 دقيقة',empty:'اختر أجزاء لملء الوقت',free:'متبقية',tap:'اضغط على أي جزء لإضافته أو إزالته، ومرّر فوق الدائرة لترى كل جزء.',
+ foot:'لا يغادر أي شيء تكتبه هذه الصفحة. يُؤكَّد الحجز عبر البريد الإلكتروني مع رابط Google Meet.',
+ o:{type:'نوع الجلسة',lv:'مستواي',yrs:'سنوات الخبرة',stack:'تقنياتي الأساسية',goal:'ما أريده أكثر',changed:'منذ الجلسة السابقة',topics:'المواضيع التي أودّ تغطيتها',plan:'كيف أودّ استخدام الـ45 دقيقة',cv:'السيرة الذاتية أو LinkedIn',ai:'كيف أستخدم أدوات الذكاء الاصطناعي اليوم',notes:'ملاحظات',lang:'لغة الجلسة المفضّلة',min:'دقيقة'},
+ exp:[['قبل الجلسة',['الصق هذه الخطة في نموذج الحجز','أضف رابط سيرتك الذاتية أو LinkedIn','إن كانت جلستك تتضمن تحديًا مباشرًا، جهّز محرّر الكود','أحضر سؤالين أو ثلاثة هي الأهم لك']],
+  ['ما تخرج به',['تقييم صريح لمستواك الحالي','أهم 3 فجوات تبدأ بسدّها','إجابات عن الأسئلة التي أحضرتها','رؤية واضحة لمكان الذكاء الاصطناعي في مسيرتك']],
+  ['بعد الجلسة',['ابدأ بخطواتك التالية خلال أسبوع','أرسل تحديثًا قصيرًا عن تقدّمك قبل حجز جلسة متابعة','عد إلى هنا لتخطّط لجلسة المتابعة']],
+  ['ما ألتزم به',['ملاحظات صريحة، لا مجرّد تشجيع','قائمة مكتوبة قصيرة بخطواتك التالية بعد الجلسة','روابط للمصادر التي نتحدث عنها','جلسات متابعة عندما يكون لديك تقدّم تعرضه']],
+  ['معلومات مفيدة',['45 دقيقة على Google Meet','يمكننا التحدث بالعربية أو الإنجليزية','كل حجز يحتاج موافقتي','احجز قبل 24 ساعة على الأقل']]]}};
+const LV=[['st','Final-year student','طالب في السنة الأخيرة'],['jr','Junior','مبتدئ (Junior)'],['mid','Mid-level','متوسط (Mid-level)'],['sr','Senior','خبير (Senior)'],['other','Something else','شيء آخر']];
+const GOALS=[['abroad','A job abroad or a remote role','وظيفة في الخارج أو عن بُعد'],['ai','Grow my career with AI','تطوير مسيرتي مع الذكاء الاصطناعي'],['level','Know my real level','معرفة مستواي الحقيقي'],['first','Land my first job','الحصول على أول وظيفة'],['iv','Prepare for interviews','التحضير للمقابلات'],['senior','Move toward senior','التقدّم نحو مستوى Senior']];
+const TOP=[
+ ['Your level','مستواك',[['t1','Find out my real level','معرفة مستواي الحقيقي'],['t2','What to learn next in frontend (React, TypeScript, CSS)','ماذا أتعلّم بعد ذلك في الواجهة الأمامية (React وTypeScript وCSS)',1]]],
+ ['Jobs and interviews','الوظائف والمقابلات',[['t3','What companies expect at my level','ماذا تتوقع الشركات من مستواي'],['t4','Review my CV and LinkedIn','مراجعة سيرتي الذاتية وحسابي على LinkedIn'],['t5','Prepare for technical and HR interviews','التحضير للمقابلات التقنية ومقابلات الموارد البشرية'],['t6','Salary, job offers and negotiation','الراتب والعروض الوظيفية والتفاوض'],['t7','English for work and interviews','الإنجليزية للعمل والمقابلات']]],
+ ['AI and your career','الذكاء الاصطناعي ومسيرتك',[['t8','Using AI coding tools (Copilot, Cursor, Claude) without losing my skills','استخدام أدوات البرمجة بالذكاء الاصطناعي (Copilot وCursor وClaude) دون أن أفقد مهاراتي',1],['t9','Getting hired in the AI era: how to stand out','الحصول على وظيفة في عصر الذكاء الاصطناعي: كيف أتميّز',1],['t10','AI engineer and forward deployed engineer roles: what they are and how to get in','وظائف AI Engineer وForward Deployed Engineer: ما هي وكيف أدخلها',1],['t11','Building AI features in frontend apps (chat, streaming, tool calls)','بناء ميزات الذكاء الاصطناعي في تطبيقات الواجهة الأمامية (المحادثة، البث المباشر للردود، استدعاء الأدوات)'],['t12','How AI products work: agents, tools and MCP','كيف تعمل منتجات الذكاء الاصطناعي: الوكلاء والأدوات وMCP']]],
+ ['Growing your career','تطوير مسيرتك',[['t13','Growing from mid-level to senior','الانتقال من المستوى المتوسط إلى Senior'],['t14','Productivity, focus and avoiding burnout','الإنتاجية والتركيز وتجنّب الاحتراق الوظيفي']]]];
+const MENU=[['m1','Goals and background','أهدافك وخلفيتك',5,1,0],['m2','Progress since last session','ما أنجزته منذ الجلسة السابقة',8,0,1],['m3','Live skill check: a short challenge under time pressure, with or without AI, in your own setup','تحدٍّ مباشر قصير تحت ضغط الوقت، مع الذكاء الاصطناعي أو بدونه، في بيئتك الخاصة',15,1,0],['m4','Your level against real job posts','مستواك مقارنة بإعلانات وظائف حقيقية',7,1,0],['m5','CV and LinkedIn review','مراجعة السيرة الذاتية وLinkedIn',10,0,1],['m6','Mock interview round','جولة مقابلة تجريبية',15,0,0],['m7','AI readiness: how you use AI tools today','جاهزيتك للذكاء الاصطناعي: كيف تستخدم أدواته اليوم',6,1,0],['m8','Deep dive on one topic you pick','تعمّق في موضوع واحد تختاره',15,0,1],['m9','Open questions','أسئلة مفتوحة',5,1,1],['m10','Next steps: what to focus on first','الخطوات التالية: على ماذا تركّز أولًا',7,1,1]];
+MENU.forEach((m,i)=>m.c=COL[i%COL.length]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fresh=()=>({lang:(navigator.language||'').startsWith('ar')?'ar':'en',step:0,type:'',lv:'',lvO:'',stack:'',yrs:'',goals:[],goalO:'',changed:'',topics:[],menu:MENU.filter(m=>m[4]).map(m=>m[0]),cv:'',ai:'',notes:''});
+let S=Object.assign(fresh(),window.claude?.hot?.data||{});
+window.claude?.hot?.snapshot?.(()=>S);
+let dir=1;
+const L=()=>T[S.lang],lab=a=>S.lang==='ar'?a[2]:a[1];
+const total=()=>MENU.filter(m=>S.menu.includes(m[0])).reduce((a,m)=>a+m[3],0);
+function setDefault(){S.menu=MENU.filter(m=>S.type==='follow'?m[5]:m[4]).map(m=>m[0])}
+let HL='',CP=false;
+const pv=()=>`<div class="pv"><span>Preview, only for you: pick a button style</span>${[['now','Current'],['tiles','1. Step tiles'],['one','2. One button'],['bar','3. Bottom bar']].map(c=>`<button class="chip" data-cta="${c[0]}" aria-pressed="${(S.cta||'now')===c[0]?'true':'false'}">${c[1]}</button>`).join('')}</div>`;
+function ring(){
+ const on=MENU.filter(m=>S.menu.includes(m[0])),t=total(),C=2*Math.PI*80,max=Math.max(45,t),g=on.length>1?3:0;let off=0;
+ $('svg').innerHTML='<circle class="track" cx="100" cy="100" r="80" stroke="#3d2a46"/>'+on.map(m=>{const len=m[3]/max*C,s=`<circle class="seg" data-hm="${m[0]}" cx="100" cy="100" r="80" stroke="${m.c}" stroke-dasharray="${Math.max(len-g,0.5)} ${C}" stroke-dashoffset="${-off}"><title>${esc(lab(m).split(':')[0])}, ${esc(fmin(m[3]))}</title></circle>`;off+=len;return s}).join('');
+ $('ring').classList.toggle('over',t>45);
+ $('legend').innerHTML=MENU.map(m=>`<li><button id="lg_${m[0]}" data-m="${m[0]}" data-hm="${m[0]}" style="--c:${m.c}" aria-pressed="${P(S.menu.includes(m[0]))}"><i></i><span>${esc(lab(m).split(':')[0])}</span><em>${esc(fmin(m[3]))}</em></button></li>`).join('');
+ $('lghint').textContent=L().tap;
+ mid();
+}
+function mid(){
+ const l=L(),t=total(),m=MENU.find(x=>x[0]===HL&&S.menu.includes(x[0]));
+ $('ring').classList.toggle('hl',!!m);
+ document.querySelectorAll('#svg .seg').forEach(c=>c.classList.toggle('on',c.dataset.hm===HL));
+ document.querySelectorAll('#legend button').forEach(b=>b.classList.toggle('on-hl',b.dataset.hm===HL));
+ if(m){$('nm').textContent=lab(m).split(':')[0];$('mins').textContent=m[3];$('minl').textContent=fmin(m[3]).replace(String(m[3]),'').trim();$('free').textContent=''}
+ else{$('nm').textContent='';$('mins').textContent=t;$('minl').textContent=t>45?l.over45:l.of45;$('free').textContent=t===0?l.empty:(t<45?fmin(45-t)+' '+l.free:'')}
+}
+function prog(){$('prog').innerHTML=L().steps.map((s,i)=>`<i style="--f:${i<=S.step?1:0}" title="${esc(s)}"></i>`).join('')}
+const fmin=n=>S.lang!=='ar'?n+' min':n+' '+(n>=3&&n<=10?'دقائق':'دقيقة');
+const tog=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):arr.concat(v);
+const P=b=>b?'true':'false';
+function nav(ok=true,skip=false){return `<nav>${S.step>0?`<button class="btn sec" id="back">${esc(L().back)}</button>`:''}<button class="btn pri" id="next"${ok?'':' disabled'}>${esc(L().next)}</button>${skip?`<button class="skip" id="skipb">${esc(L().skip)}</button>`:''}</nav>`}
+function text(){
+ const l=L(),o=l.o,lines=[],add=(k,v)=>{if(v&&String(v).trim())lines.push(k+': '+String(v).trim())};
+ add(o.type,S.type?(S.type==='follow'?l.fu:l.fs):'');
+ add(o.lv,S.lv==='other'?((S.lvO||'').trim()||lab(LV.find(x=>x[0]==='other'))):(LV.find(x=>x[0]===S.lv)||[])[S.lang==='ar'?2:1]);add(o.yrs,S.yrs);add(o.stack,S.stack);
+ add(o.goal,GOALS.filter(g=>S.goals.includes(g[0])).map(lab).concat(S.goalO.trim()?[S.goalO.trim()]:[]).join(S.lang==='ar'?'، ':', '));
+ if(S.type==='follow')add(o.changed,S.changed);
+ const tp=TOP.flatMap(g=>g[2]).filter(t=>S.topics.includes(t[0]));
+ if(tp.length)lines.push('',o.topics+':',...tp.map(t=>'- '+lab(t)));
+ const mn=MENU.filter(m=>S.menu.includes(m[0]));
+ if(mn.length)lines.push('',o.plan+':',...mn.map(m=>`- ${lab(m).split(':')[0]} (${fmin(m[3])})`));
+ lines.push('');add(o.cv,S.cv);add(o.ai,S.ai);add(o.notes,S.notes);add(o.lang,S.lang==='ar'?'العربية':'English');
+ return lines.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function view(){
+ const l=L(),s=S.step;
+ if(s===0)return `<div class="kicker">${esc(l.k0)}</div><h1>${esc(l.h0)}</h1><p class="lead">${esc(l.l0)}</p><nav><button class="btn pri" id="next">${esc(l.start)}</button></nav>`;
+ if(s===1)return `<h2>${esc(l.h1)}</h2><div class="big">${[['first',l.fs,l.fsd],['follow',l.fu,l.fud]].map(o=>`<button id="ty_${o[0]}" data-ty="${o[0]}" aria-pressed="${P(S.type===o[0])}"><b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`).join('')}</div>${nav(!!S.type)}`;
+ if(s===2)return `<h2>${esc(l.h2)}</h2>
+ <div class="q"><div class="lab">${esc(l.lv)}</div><div class="chips">${LV.map(v=>`<button class="chip" id="lv_${v[0]}" data-lv="${v[0]}" aria-pressed="${P(S.lv===v[0])}">${esc(lab(v))}</button>`).join('')}</div>${S.lv==='other'?`<div style="margin-top:10px"><input id="lvO" data-f="lvO" value="${esc(S.lvO||'')}" placeholder="${esc(l.lvOPh)}" aria-label="${esc(l.lv)}" autocomplete="off"></div>`:''}</div>
+ <div class="q"><label for="stack">${esc(l.stack)}<span class="hint">${esc(l.opt)}</span></label><input id="stack" data-f="stack" value="${esc(S.stack)}" placeholder="${esc(l.stackPh)}" autocomplete="off"></div>
+ <div class="q"><label for="yrs">${esc(l.yrs)}<span class="hint">${esc(l.opt)}</span></label><input id="yrs" data-f="yrs" inputmode="numeric" value="${esc(S.yrs)}" placeholder="${esc(l.yrsPh)}" autocomplete="off"></div>
+ <div class="q"><div class="lab">${esc(l.goal)}<span class="hint">${esc(l.pick)}</span></div><div class="chips">${GOALS.map(g=>`<button class="chip" id="g_${g[0]}" data-g="${g[0]}" aria-pressed="${P(S.goals.includes(g[0]))}">${esc(lab(g))}</button>`).join('')}</div></div>
+ <div class="q"><label for="goalO">${esc(l.goalO)}</label><input id="goalO" data-f="goalO" value="${esc(S.goalO)}" placeholder="${esc(l.goalOPh)}" autocomplete="off"></div>
+ ${S.type==='follow'?`<div class="q"><label for="changed">${esc(l.chg)}<span class="hint">${esc(l.opt)}</span></label><textarea id="changed" data-f="changed" placeholder="${esc(l.chgPh)}">${esc(S.changed)}</textarea></div>`:''}${nav(!!S.lv&&(S.goals.length>0||!!S.goalO.trim()))}`;
+ if(s===3)return `<h2>${esc(l.h3)}</h2><p class="lead">${esc(l.l3)}</p>${TOP.map(g=>`<div class="grp"><h3>${esc(S.lang==='ar'?g[1]:g[0])}</h3><div class="chips">${g[2].map(t=>{const on=S.topics.includes(t[0]);return `<button class="chip" id="tp_${t[0]}" data-t="${t[0]}" aria-pressed="${P(on)}"${!on&&S.topics.length>=3?' disabled':''}>${esc(lab(t))}${t[3]?'<span class="st" aria-hidden="true">★</span>':''}</button>`}).join('')}</div></div>`).join('')}<p class="count"><b>${S.topics.length}</b> ${esc(l.of3)}</p>${nav(true)}`;
+ if(s===4){const t=total(),mx=Math.max(45,t),on=MENU.filter(m=>S.menu.includes(m[0]));return `<h2>${esc(l.h4)}</h2><p class="lead">${esc(l.l4)}</p>${(()=>{const fl=S.type==='follow',def=MENU.filter(m=>fl?m[5]:m[4]).map(m=>m[0]),is=def.length===S.menu.length&&def.every(x=>S.menu.includes(x)),dt=MENU.filter(m=>def.includes(m[0])).reduce((a,m)=>a+m[3],0);return `<button class="recbox${is?' is':''}" id="def" aria-pressed="${P(is)}"><span class="ic" aria-hidden="true">${is?'✓':'↺'}</span><span><b>${esc(is?l.recOn:l.recOff)}</b><small>${esc((fl?l.recFu:l.recFs)+' · '+fmin(dt))}</small></span></button>`})()}<div class="rows">${MENU.map(m=>{const a=lab(m),i=a.indexOf(':'),ti=i<0?a:a.slice(0,i),de=i<0?'':a.slice(i+1).trim();return `<button class="row" id="mn_${m[0]}" data-m="${m[0]}" style="--c:${m.c}" aria-pressed="${P(S.menu.includes(m[0]))}"><i class="dot"></i><span><b>${esc(ti)}${(S.type==='follow'?m[5]:m[4])?`<span class="rtag">${esc(l.rec)}</span>`:''}</b>${de?`<small>${esc(de)}</small>`:''}</span><em>${esc(fmin(m[3]))}</em></button>`}).join('')}</div><div class="agenda"><h3>${esc(l.agenda)}</h3>${on.length?`<ol>${(()=>{let a=0;return on.map(m=>{const s=a;a+=m[3];return `<li class="${s>=45?'past':''}" style="--c:${m.c}"><time>${s}'</time><i></i><span>${esc(lab(m).split(':')[0])}</span></li>`}).join('')+`<li class="end"><time>${a}'</time><i></i><span>${esc(a>45?l.endOver:l.end)}</span></li>`})()}</ol>`:`<p class="none">${esc(l.empty)}</p>`}</div>${t>45?`<p class="warn">${esc(l.over)}</p>`:''}${nav(t>0)}`}
+ if(s===5)return `<h2>${esc(l.h5)}</h2>
+ <div class="q"><label for="cv">${esc(l.cv)}<span class="hint">${esc(l.opt)}</span></label><input id="cv" data-f="cv" type="url" inputmode="url" value="${esc(S.cv)}" placeholder="${esc(l.cvPh)}" autocomplete="off"></div>
+ <div class="q"><label for="ai">${esc(l.ai)}<span class="hint">${esc(l.opt)}</span></label><textarea id="ai" data-f="ai" placeholder="${esc(l.aiPh)}">${esc(S.ai)}</textarea></div>
+ <div class="q"><label for="notes">${esc(l.nt)}<span class="hint">${esc(l.opt)}</span></label><textarea id="notes" data-f="notes">${esc(S.notes)}</textarea></div>${nav()}`;
+ const tp=TOP.flatMap(g=>g[2]).filter(t=>S.topics.includes(t[0])),lvr=LV.find(x=>x[0]===S.lv),lv=S.lv==='other'?((S.lvO||'').trim()||lab(lvr)):(lvr?lab(lvr):''),tt=total(),gl=GOALS.filter(g=>S.goals.includes(g[0])).map(lab).concat(S.goalO.trim()?[S.goalO.trim()]:[]).join(S.lang==='ar'?'، ':', '),on=MENU.filter(m=>S.menu.includes(m[0])),ic=['🗒️','🎯','🚀','🤝'];
+ return `<h2>${esc(l.h6)}</h2><p class="lead">${esc(l.l6)}</p>
+ <ol class="how"><li id="hs1"><b>1</b><span>${esc(l.s1)}</span></li><li id="hs2"><b>2</b><span>${esc(l.s2)}</span></li><li id="hs3"><b>3</b><span>${esc(l.s3)}</span></li></ol>
+ <nav class="cta one"><button class="btn pri wide" id="copyOpen">${esc(l.copyOpen)}</button><button class="lnk" id="copy">${esc(l.copyOnly)}</button></nav><p class="ok" id="ok" role="status"></p>
+ <div class="sumc"><div class="sh"><b>${esc(l.yp)}</b>${tt?`<span>${esc(fmin(tt))}</span>`:''}</div><dl class="kv">${[[l.o.type,S.type?(S.type==='follow'?l.fu:l.fs):''],[l.o.lv,lv],[l.o.goal,gl]].filter(r=>r[1]).map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>${on.length?`<div class="sl">${esc(l.parts)}</div><div class="pbar">${on.map(m=>`<i style="flex:${m[3]};background:${m.c}"></i>`).join('')}</div><ul class="pl">${on.map(m=>`<li style="--c:${m.c}"><i></i><span>${esc(lab(m).split(':')[0])}</span><em>${esc(fmin(m[3]))}</em></li>`).join('')}</ul>`:''}${tp.length?`<div class="sl">${esc(l.tps)}</div><ul class="tps">${tp.map(t=>`<li>${esc(lab(t))}</li>`).join('')}</ul>`:''}<details id="outd"><summary>${esc(l.see)}</summary><div class="out" id="out" tabindex="0">${esc(text())}</div></details></div>
+ <h3 class="exh">${esc(l.more)}</h3><div class="facts gk">${l.exp[4][1].map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ <div class="acc">${l.exp.slice(0,4).map((e,i)=>`<details${i===1?' open':''}><summary><span class="ai" aria-hidden="true">${ic[i]}</span><b>${esc(e[0])}</b><em>${e[1].length}</em></summary><ul>${e[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div>
+ <nav><button class="btn sec" id="back">${esc(l.back)}</button><button class="skip" id="reset">${esc(l.reset)}</button></nav>`;
+}
+function render(anim=true){
+ const l=L();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+ ['en','ar'].forEach(k=>$('l_'+k).setAttribute('aria-pressed',P(S.lang===k)));
+ const m=$('main'),d=(S.lang==='ar'?-1:1)*dir;
+ m.innerHTML=`<section class="step" style="--d:${anim?d:0}">${view()}</section>`;
+ if(!anim)m.firstChild.style.animation='none';
+ $('foot').textContent=l.foot;prog();ring();
+}
+function go(n){dir=n>S.step?1:-1;S.step=Math.max(0,Math.min(6,n));render();window.scrollTo({top:0,behavior:window.matchMedia?.('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});const h=$('main').querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+async function copy(open){
+ const t=text(),l=L();let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}}
+ if(open)window.open(BOOK,'_blank','noopener');
+ $('ok').textContent=ok?(open?l.copiedOpen:l.copied):l.fail;
+ if(ok){CP=true;$('hs1')?.classList.add('done');if(open)$('hs2')?.classList.add('done');const ob=$('openB');if(ob){ob.disabled=false;$('hs2').classList.add('go');const hb=$('hs1').querySelector('b');if(hb)hb.textContent='✓';ob.focus()}}
+ if(!ok){$('outd').open=true;const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+}
+document.addEventListener('click',e=>{
+ const sg=e.target.closest&&e.target.closest('#svg .seg');if(sg){S.menu=tog(S.menu,sg.dataset.hm);HL='';render(false);return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){S.lang=b.dataset.l;dir=1;render(false);return}
+ if(b.id==='openB'){window.open(BOOK,'_blank','noopener');$('hs2')?.classList.add('done');$('ok').textContent=L().copiedOpen;return}
+ if(b.id==='reset'){const lg=S.lang;S=Object.assign(fresh(),{lang:lg});HL='';CP=false;go(0);return}
+ if(b.id==='next'){go(S.step+1);return}
+ if(b.id==='back'){go(S.step-1);return}
+ if(b.id==='skipb'){go(S.step+1);return}
+ if(b.dataset.ty){const ch=S.type!==b.dataset.ty;S.type=b.dataset.ty;if(ch)setDefault();go(2);return}
+ if(b.dataset.lv){S.lv=b.dataset.lv}
+ else if(b.dataset.g){S.goals=tog(S.goals,b.dataset.g)}
+ else if(b.dataset.t){S.topics=tog(S.topics,b.dataset.t)}
+ else if(b.dataset.m){S.menu=tog(S.menu,b.dataset.m)}
+ else if(b.dataset.cta){S.cta=b.dataset.cta}
+ else if(b.id==='def'){setDefault()}
+ else if(b.id==='copyOpen'){copy(true);return}
+ else if(b.id==='copy'){copy(false);return}
+ else return;
+ const id=b.id;render(false);const nb=$(id);if(nb)nb.focus();
+});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;S[f]=e.target.value;
+ if(S.step===2){const n=$('next');if(n)n.disabled=!(S.lv&&(S.goals.length||S.goalO.trim()))}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){const n=$('next');if(n&&!n.disabled){e.preventDefault();n.click()}}});
+document.addEventListener('pointerover',e=>{const h=e.target.closest&&e.target.closest('[data-hm]'),v=h?h.dataset.hm:'';if(v!==HL){HL=v;mid()}});
+document.addEventListener('focusin',e=>{const h=e.target.closest&&e.target.closest('[data-hm]'),v=h?h.dataset.hm:'';if(v!==HL){HL=v;mid()}});
+render(false);
+}
+</script>
+</body>
+</html>

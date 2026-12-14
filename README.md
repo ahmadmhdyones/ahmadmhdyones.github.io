@@ -7,6 +7,7 @@
 | المجلّد | الوصف | الرابط |
 |---|---|---|
 | [`birthday-ahmad-baroudi/`](birthday-ahmad-baroudi/) | صفحة عيد ميلاد أحمد البارودي — تصميم عربي ليلي، شموع تُطفأ بالنفخ، ذكريات، ودعوات (HTML/CSS/JS بلا مكتبات) | [/birthday-ahmad-baroudi/](https://ahmadmhdyones.github.io/birthday-ahmad-baroudi/) |
+| [`mentoring/`](mentoring/) | مخطِّط جلسة الإرشاد المهني (45 دقيقة): يختار المتدرّب أهدافه ومواضيعه وينسخ خطّة جاهزة لنموذج الحجز (عربي/إنجليزي، ملف HTML واحد) | [/mentoring/](https://ahmadmhdyones.github.io/mentoring/) |
 
 ## البنية
 
@@ -15,10 +16,13 @@
 ├── .nojekyll                 ← يعطّل معالجة Jekyll لكل الموقع
 ├── robots.txt                ← يُقرأ من جذر النطاق فقط
 ├── README.md
-└── birthday-ahmad-baroudi/   ← مشروع مكتفٍ بذاته
+├── birthday-ahmad-baroudi/   ← مشروع مكتفٍ بذاته
+│   ├── index.html
+│   ├── README.md             ← تعليمات هذا المشروع وتخصيصه
+│   └── assets/{css,js,img,audio}
+└── mentoring/                ← مخطِّط جلسة الإرشاد (ملف واحد)
     ├── index.html
-    ├── README.md             ← تعليمات هذا المشروع وتخصيصه
-    └── assets/{css,js,img,audio}
+    └── README.md
 ```
 
 **جذر الموقع فارغ بلا قصد للعرض:** `https://ahmadmhdyones.github.io/` يُرجع صفحة 404 من GitHub.
