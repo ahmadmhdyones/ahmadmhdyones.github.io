@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Plan your mentoring session</title>
 <meta name="description" content="A step-by-step planner for a 45-minute one-to-one developer career mentoring call. A mentee picks a language, first session or follow-up, their level and goals, up to three topics and how to use the time, then copies a ready text and opens the booking page. Dark plum page with a 45-minute ring that fills as activities are picked, in English or Arabic.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,15 +11,17 @@
 :root{color-scheme:dark;--bg:#1a0f1f;--card:#26172d;--line:#3d2a46;--ink:#fff;--mute:#cdbfd6;--rose:#ff8fa3;--dusk:#8f7aa8;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.55 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:16px/1.55 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;min-height:100vh}
 [dir=rtl] body,[dir=rtl] button,[dir=rtl] input,[dir=rtl] textarea{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
 h1,h2{font-family:"Inter Tight","IBM Plex Sans Arabic",sans-serif;font-weight:300;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,6vw,58px)}h2{font-size:clamp(28px,4.4vw,42px)}
 [dir=rtl] h1,[dir=rtl] h2{line-height:1.3;font-family:"IBM Plex Sans Arabic",sans-serif}
 p{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:start}
+.wrap{max-width:1240px;margin:0 auto;padding:max(clamp(20px,4vw,48px),env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(5vw,16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:start}
 header{grid-column:1/-1;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .brand{font-weight:600;letter-spacing:.01em}.brand span{color:var(--rose)}
 .lang{display:flex;gap:4px;background:var(--card);border-radius:999px;padding:4px}
@@ -36,7 +38,7 @@ main{position:relative;min-height:420px}
 .lead{color:var(--mute);font-size:17px;max-width:60ch;margin-top:14px}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:28px}
 .big button{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:120px;display:grid;gap:6px;align-content:start;transition:transform .2s var(--ease),border-color .2s,background .2s}
-.big button:hover{transform:translateY(-2px);border-color:var(--dusk)}
+@media(hover:hover){.big button:hover{transform:translateY(-2px);border-color:var(--dusk)}}
 .big button[aria-pressed=true]{border-color:var(--rose);background:#3a1f35}
 .big b{font-family:"Inter Tight","IBM Plex Sans Arabic",sans-serif;font-weight:500;font-size:22px}
 .big small{color:var(--mute);font-size:15px}
@@ -48,7 +50,7 @@ main{position:relative;min-height:420px}
 .chip:disabled{opacity:.4;cursor:default}
 .chip .st{color:var(--rose);margin-inline-start:6px}.chip[aria-pressed=true] .st{color:#1a0f1f}
 @keyframes pop{50%{transform:scale(1.05)}}
-input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+input,textarea{-webkit-appearance:none;appearance:none;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
 textarea{min-height:96px;resize:vertical}
 .grp{margin-top:22px}.grp h3{font-size:14px;color:var(--mute);font-weight:500;margin:0 0 8px}
 .count{color:var(--mute);margin-top:10px}.count b{color:var(--rose)}
@@ -65,7 +67,7 @@ textarea{min-height:96px;resize:vertical}
 .row em{font-style:normal;font-size:14px;white-space:nowrap;padding:4px 12px;border-radius:999px;background:var(--line);color:var(--mute);font-variant-numeric:tabular-nums}
 .row[aria-pressed=true] em{background:var(--c);color:#1a0f1f;font-weight:600}
 .recbox{margin-top:22px;width:100%;display:flex;align-items:center;gap:14px;text-align:start;border:1px dashed var(--dusk);background:none;border-radius:16px;padding:14px 16px;min-height:64px;transition:background .2s,border-color .2s}
-.recbox:hover{background:var(--card)}
+@media(hover:hover){.recbox:hover{background:var(--card)}}
 .recbox .ic{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--card);color:var(--rose);font-size:18px}
 .recbox b{display:block;font-weight:600}.recbox small{display:block;color:var(--mute);font-size:14px}
 .recbox.is{border-style:solid;border-color:var(--rose);background:#331b31;cursor:default}
@@ -74,7 +76,7 @@ textarea{min-height:96px;resize:vertical}
 .agenda{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .agenda h3{margin:0 0 12px;font-size:15px;color:var(--rose);font-weight:600}
 .agenda ol{list-style:none;margin:0;padding:0;position:relative}
-.agenda ol::before{content:"";position:absolute;inset-inline-start:52px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.agenda ol::before{content:"";position:absolute;inset-inline-start:60px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .agenda li{display:grid;grid-template-columns:44px 18px minmax(0,1fr);gap:8px;align-items:center;padding:5px 0;font-size:15px}
 .agenda time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;text-align:end}
 .agenda li i{width:12px;height:12px;border-radius:50%;background:var(--c);justify-self:center;position:relative;z-index:1;box-shadow:0 0 0 3px var(--card)}
@@ -105,7 +107,7 @@ aside{position:sticky;top:24px;display:grid;gap:18px;justify-items:center}
 .legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:min(100%,340px);font-size:14px;color:var(--mute)}
 .legend li{display:flex}
 .legend button{flex:1;display:flex;gap:10px;align-items:center;border:0;background:none;color:var(--mute);border-radius:10px;padding:6px 10px;min-height:38px;text-align:start;transition:background .2s,color .2s}
-.legend button:hover,.legend button.on-hl{background:var(--card)}
+.legend button.on-hl{background:var(--card)}@media(hover:hover){.legend button:hover{background:var(--card)}}
 .legend button[aria-pressed=true]{color:var(--ink)}
 .legend button[aria-pressed=false] span,.legend button[aria-pressed=false] em{opacity:.55}
 .legend i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
@@ -159,8 +161,30 @@ main:has(.bbar){padding-bottom:96px}
 .acc ul{margin:0;padding:0 16px 14px;list-style:none;display:grid;gap:8px}
 .acc li{display:flex;gap:10px;color:var(--mute);font-size:15px}.acc li::before{content:"✓";color:var(--rose);font-weight:700}
 footer{grid-column:1/-1;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start}.ring{width:150px}.ring circle{stroke-width:24}.ring .mid b{font-size:40px}.legend{width:100%}main{order:0}}
-@media(max-width:420px){aside{grid-template-columns:minmax(0,1fr);justify-items:center}}
+@media(max-width:860px){
+.wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+main{min-height:0}
+aside{display:none}
+header{order:-3}.prog{order:-2}
+body[data-step="4"] aside{display:flex;order:-1;position:static;gap:12px;align-items:center;justify-content:flex-start;justify-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.ring{width:auto;aspect-ratio:auto;display:flex;align-items:center;gap:12px}
+.ring svg{width:52px;height:52px;flex:none}
+.ring circle{stroke-width:30}
+.ring .seg{pointer-events:none}
+.ring .mid{position:static;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;place-content:normal;text-align:start}
+.ring .mid .nm{display:none}
+.ring .mid b{font-size:30px}
+.ring .mid .free{margin-top:0}
+.legend,.lghint{display:none}
+.big{margin-top:22px}.big button{min-height:0;padding:16px 18px}
+nav{margin-top:28px}
+nav .pri{flex:1 1 auto}
+.row{gap:10px;padding:12px}
+.row span small{font-size:14px}
+.lead{font-size:16px}
+}
+@media(max-width:400px){header{gap:10px}.lang{margin-inline-start:auto}.brand{font-size:15px}.lang button{padding:0 12px}.btn{padding:0 20px}}
+@media(pointer:coarse){.lang button,.ghost,.lnk,.legend button,.sumc summary{min-height:44px}.pv .chip{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -277,29 +301,29 @@ function view(){
  if(s===0)return `<div class="kicker">${esc(l.k0)}</div><h1>${esc(l.h0)}</h1><p class="lead">${esc(l.l0)}</p><nav><button class="btn pri" id="next">${esc(l.start)}</button></nav>`;
  if(s===1)return `<h2>${esc(l.h1)}</h2><div class="big">${[['first',l.fs,l.fsd],['follow',l.fu,l.fud]].map(o=>`<button id="ty_${o[0]}" data-ty="${o[0]}" aria-pressed="${P(S.type===o[0])}"><b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`).join('')}</div>${nav(!!S.type)}`;
  if(s===2)return `<h2>${esc(l.h2)}</h2>
- <div class="q"><div class="lab">${esc(l.lv)}</div><div class="chips">${LV.map(v=>`<button class="chip" id="lv_${v[0]}" data-lv="${v[0]}" aria-pressed="${P(S.lv===v[0])}">${esc(lab(v))}</button>`).join('')}</div>${S.lv==='other'?`<div style="margin-top:10px"><input id="lvO" data-f="lvO" value="${esc(S.lvO||'')}" placeholder="${esc(l.lvOPh)}" aria-label="${esc(l.lv)}" autocomplete="off"></div>`:''}</div>
- <div class="q"><label for="stack">${esc(l.stack)}<span class="hint">${esc(l.opt)}</span></label><input id="stack" data-f="stack" value="${esc(S.stack)}" placeholder="${esc(l.stackPh)}" autocomplete="off"></div>
+ <div class="q"><div class="lab">${esc(l.lv)}</div><div class="chips">${LV.map(v=>`<button class="chip" id="lv_${v[0]}" data-lv="${v[0]}" aria-pressed="${P(S.lv===v[0])}">${esc(lab(v))}</button>`).join('')}</div>${S.lv==='other'?`<div style="margin-top:10px"><input id="lvO" data-f="lvO" dir="auto" value="${esc(S.lvO||'')}" placeholder="${esc(l.lvOPh)}" aria-label="${esc(l.lv)}" autocomplete="off"></div>`:''}</div>
+ <div class="q"><label for="stack">${esc(l.stack)}<span class="hint">${esc(l.opt)}</span></label><input id="stack" data-f="stack" dir="auto" value="${esc(S.stack)}" placeholder="${esc(l.stackPh)}" autocomplete="off"></div>
  <div class="q"><label for="yrs">${esc(l.yrs)}<span class="hint">${esc(l.opt)}</span></label><input id="yrs" data-f="yrs" inputmode="numeric" value="${esc(S.yrs)}" placeholder="${esc(l.yrsPh)}" autocomplete="off"></div>
  <div class="q"><div class="lab">${esc(l.goal)}<span class="hint">${esc(l.pick)}</span></div><div class="chips">${GOALS.map(g=>`<button class="chip" id="g_${g[0]}" data-g="${g[0]}" aria-pressed="${P(S.goals.includes(g[0]))}">${esc(lab(g))}</button>`).join('')}</div></div>
- <div class="q"><label for="goalO">${esc(l.goalO)}</label><input id="goalO" data-f="goalO" value="${esc(S.goalO)}" placeholder="${esc(l.goalOPh)}" autocomplete="off"></div>
- ${S.type==='follow'?`<div class="q"><label for="changed">${esc(l.chg)}<span class="hint">${esc(l.opt)}</span></label><textarea id="changed" data-f="changed" placeholder="${esc(l.chgPh)}">${esc(S.changed)}</textarea></div>`:''}${nav(!!S.lv&&(S.goals.length>0||!!S.goalO.trim()))}`;
+ <div class="q"><label for="goalO">${esc(l.goalO)}</label><input id="goalO" data-f="goalO" dir="auto" value="${esc(S.goalO)}" placeholder="${esc(l.goalOPh)}" autocomplete="off"></div>
+ ${S.type==='follow'?`<div class="q"><label for="changed">${esc(l.chg)}<span class="hint">${esc(l.opt)}</span></label><textarea id="changed" data-f="changed" dir="auto" placeholder="${esc(l.chgPh)}">${esc(S.changed)}</textarea></div>`:''}${nav(!!S.lv&&(S.goals.length>0||!!S.goalO.trim()))}`;
  if(s===3)return `<h2>${esc(l.h3)}</h2><p class="lead">${esc(l.l3)}</p>${TOP.map(g=>`<div class="grp"><h3>${esc(S.lang==='ar'?g[1]:g[0])}</h3><div class="chips">${g[2].map(t=>{const on=S.topics.includes(t[0]);return `<button class="chip" id="tp_${t[0]}" data-t="${t[0]}" aria-pressed="${P(on)}"${!on&&S.topics.length>=3?' disabled':''}>${esc(lab(t))}${t[3]?'<span class="st" aria-hidden="true">★</span>':''}</button>`}).join('')}</div></div>`).join('')}<p class="count"><b>${S.topics.length}</b> ${esc(l.of3)}</p>${nav(true)}`;
  if(s===4){const t=total(),mx=Math.max(45,t),on=MENU.filter(m=>S.menu.includes(m[0]));return `<h2>${esc(l.h4)}</h2><p class="lead">${esc(l.l4)}</p>${(()=>{const fl=S.type==='follow',def=MENU.filter(m=>fl?m[5]:m[4]).map(m=>m[0]),is=def.length===S.menu.length&&def.every(x=>S.menu.includes(x)),dt=MENU.filter(m=>def.includes(m[0])).reduce((a,m)=>a+m[3],0);return `<button class="recbox${is?' is':''}" id="def" aria-pressed="${P(is)}"><span class="ic" aria-hidden="true">${is?'✓':'↺'}</span><span><b>${esc(is?l.recOn:l.recOff)}</b><small>${esc((fl?l.recFu:l.recFs)+' · '+fmin(dt))}</small></span></button>`})()}<div class="rows">${MENU.map(m=>{const a=lab(m),i=a.indexOf(':'),ti=i<0?a:a.slice(0,i),de=i<0?'':a.slice(i+1).trim();return `<button class="row" id="mn_${m[0]}" data-m="${m[0]}" style="--c:${m.c}" aria-pressed="${P(S.menu.includes(m[0]))}"><i class="dot"></i><span><b>${esc(ti)}${(S.type==='follow'?m[5]:m[4])?`<span class="rtag">${esc(l.rec)}</span>`:''}</b>${de?`<small>${esc(de)}</small>`:''}</span><em>${esc(fmin(m[3]))}</em></button>`}).join('')}</div><div class="agenda"><h3>${esc(l.agenda)}</h3>${on.length?`<ol>${(()=>{let a=0;return on.map(m=>{const s=a;a+=m[3];return `<li class="${s>=45?'past':''}" style="--c:${m.c}"><time>${s}'</time><i></i><span>${esc(lab(m).split(':')[0])}</span></li>`}).join('')+`<li class="end"><time>${a}'</time><i></i><span>${esc(a>45?l.endOver:l.end)}</span></li>`})()}</ol>`:`<p class="none">${esc(l.empty)}</p>`}</div>${t>45?`<p class="warn">${esc(l.over)}</p>`:''}${nav(t>0)}`}
  if(s===5)return `<h2>${esc(l.h5)}</h2>
- <div class="q"><label for="cv">${esc(l.cv)}<span class="hint">${esc(l.opt)}</span></label><input id="cv" data-f="cv" type="url" inputmode="url" value="${esc(S.cv)}" placeholder="${esc(l.cvPh)}" autocomplete="off"></div>
- <div class="q"><label for="ai">${esc(l.ai)}<span class="hint">${esc(l.opt)}</span></label><textarea id="ai" data-f="ai" placeholder="${esc(l.aiPh)}">${esc(S.ai)}</textarea></div>
- <div class="q"><label for="notes">${esc(l.nt)}<span class="hint">${esc(l.opt)}</span></label><textarea id="notes" data-f="notes">${esc(S.notes)}</textarea></div>${nav()}`;
+ <div class="q"><label for="cv">${esc(l.cv)}<span class="hint">${esc(l.opt)}</span></label><input id="cv" data-f="cv" dir="ltr" type="url" inputmode="url" value="${esc(S.cv)}" placeholder="${esc(l.cvPh)}" autocomplete="off"></div>
+ <div class="q"><label for="ai">${esc(l.ai)}<span class="hint">${esc(l.opt)}</span></label><textarea id="ai" data-f="ai" dir="auto" placeholder="${esc(l.aiPh)}">${esc(S.ai)}</textarea></div>
+ <div class="q"><label for="notes">${esc(l.nt)}<span class="hint">${esc(l.opt)}</span></label><textarea id="notes" data-f="notes" dir="auto">${esc(S.notes)}</textarea></div>${nav()}`;
  const tp=TOP.flatMap(g=>g[2]).filter(t=>S.topics.includes(t[0])),lvr=LV.find(x=>x[0]===S.lv),lv=S.lv==='other'?((S.lvO||'').trim()||lab(lvr)):(lvr?lab(lvr):''),tt=total(),gl=GOALS.filter(g=>S.goals.includes(g[0])).map(lab).concat(S.goalO.trim()?[S.goalO.trim()]:[]).join(S.lang==='ar'?'، ':', '),on=MENU.filter(m=>S.menu.includes(m[0])),ic=['🗒️','🎯','🚀','🤝'];
  return `<h2>${esc(l.h6)}</h2><p class="lead">${esc(l.l6)}</p>
  <ol class="how"><li id="hs1"><b>1</b><span>${esc(l.s1)}</span></li><li id="hs2"><b>2</b><span>${esc(l.s2)}</span></li><li id="hs3"><b>3</b><span>${esc(l.s3)}</span></li></ol>
- <nav class="cta one"><button class="btn pri wide" id="copyOpen">${esc(l.copyOpen)}</button><button class="lnk" id="copy">${esc(l.copyOnly)}</button></nav><p class="ok" id="ok" role="status"></p>
- <div class="sumc"><div class="sh"><b>${esc(l.yp)}</b>${tt?`<span>${esc(fmin(tt))}</span>`:''}</div><dl class="kv">${[[l.o.type,S.type?(S.type==='follow'?l.fu:l.fs):''],[l.o.lv,lv],[l.o.goal,gl]].filter(r=>r[1]).map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>${on.length?`<div class="sl">${esc(l.parts)}</div><div class="pbar">${on.map(m=>`<i style="flex:${m[3]};background:${m.c}"></i>`).join('')}</div><ul class="pl">${on.map(m=>`<li style="--c:${m.c}"><i></i><span>${esc(lab(m).split(':')[0])}</span><em>${esc(fmin(m[3]))}</em></li>`).join('')}</ul>`:''}${tp.length?`<div class="sl">${esc(l.tps)}</div><ul class="tps">${tp.map(t=>`<li>${esc(lab(t))}</li>`).join('')}</ul>`:''}<details id="outd"><summary>${esc(l.see)}</summary><div class="out" id="out" tabindex="0">${esc(text())}</div></details></div>
+ <nav class="cta one"><a class="btn pri wide" id="copyOpen" href="${BOOK}" target="_blank" rel="noopener">${esc(l.copyOpen)}</a><button class="lnk" id="copy">${esc(l.copyOnly)}</button></nav><p class="ok" id="ok" role="status"></p>
+ <div class="sumc"><div class="sh"><b>${esc(l.yp)}</b>${tt?`<span>${esc(fmin(tt))}</span>`:''}</div><dl class="kv">${[[l.o.type,S.type?(S.type==='follow'?l.fu:l.fs):''],[l.o.lv,lv],[l.o.goal,gl]].filter(r=>r[1]).map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>${on.length?`<div class="sl">${esc(l.parts)}</div><div class="pbar">${on.map(m=>`<i style="flex:${m[3]};background:${m.c}"></i>`).join('')}</div><ul class="pl">${on.map(m=>`<li style="--c:${m.c}"><i></i><span>${esc(lab(m).split(':')[0])}</span><em>${esc(fmin(m[3]))}</em></li>`).join('')}</ul>`:''}${tp.length?`<div class="sl">${esc(l.tps)}</div><ul class="tps">${tp.map(t=>`<li>${esc(lab(t))}</li>`).join('')}</ul>`:''}<details id="outd"><summary>${esc(l.see)}</summary><div class="out" id="out" tabindex="0" dir="auto">${esc(text())}</div></details></div>
  <h3 class="exh">${esc(l.more)}</h3><div class="facts gk">${l.exp[4][1].map(x=>`<span>${esc(x)}</span>`).join('')}</div>
  <div class="acc">${l.exp.slice(0,4).map((e,i)=>`<details${i===1?' open':''}><summary><span class="ai" aria-hidden="true">${ic[i]}</span><b>${esc(e[0])}</b><em>${e[1].length}</em></summary><ul>${e[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div>
  <nav><button class="btn sec" id="back">${esc(l.back)}</button><button class="skip" id="reset">${esc(l.reset)}</button></nav>`;
 }
 function render(anim=true){
- const l=L();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+ const l=L();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.body.dataset.step=S.step;
  ['en','ar'].forEach(k=>$('l_'+k).setAttribute('aria-pressed',P(S.lang===k)));
  const m=$('main'),d=(S.lang==='ar'?-1:1)*dir;
  m.innerHTML=`<section class="step" style="--d:${anim?d:0}">${view()}</section>`;
@@ -307,16 +331,22 @@ function render(anim=true){
  $('foot').textContent=l.foot;prog();ring();
 }
 function go(n){dir=n>S.step?1:-1;S.step=Math.max(0,Math.min(6,n));render();window.scrollTo({top:0,behavior:window.matchMedia?.('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});const h=$('main').querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function copySync(t){
+ const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+ document.body.appendChild(a);let ok=false;
+ try{a.focus({preventScroll:true});a.select();a.setSelectionRange(0,t.length);ok=document.execCommand('copy')}catch(_){}
+ a.remove();return ok;
+}
 async function copy(open){
- const t=text(),l=L();let ok=false;
- try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}}
- if(open)window.open(BOOK,'_blank','noopener');
+ const t=text(),l=L();let ok=copySync(t);
+ if(!ok){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
  $('ok').textContent=ok?(open?l.copiedOpen:l.copied):l.fail;
  if(ok){CP=true;$('hs1')?.classList.add('done');if(open)$('hs2')?.classList.add('done');const ob=$('openB');if(ob){ob.disabled=false;$('hs2').classList.add('go');const hb=$('hs1').querySelector('b');if(hb)hb.textContent='✓';ob.focus()}}
  if(!ok){$('outd').open=true;const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
 }
 document.addEventListener('click',e=>{
  const sg=e.target.closest&&e.target.closest('#svg .seg');if(sg){S.menu=tog(S.menu,sg.dataset.hm);HL='';render(false);return}
+ if(e.target.closest&&e.target.closest('#copyOpen')){copy(true);return}
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.l){S.lang=b.dataset.l;dir=1;render(false);return}
  if(b.id==='openB'){window.open(BOOK,'_blank','noopener');$('hs2')?.classList.add('done');$('ok').textContent=L().copiedOpen;return}
@@ -331,7 +361,6 @@ document.addEventListener('click',e=>{
  else if(b.dataset.m){S.menu=tog(S.menu,b.dataset.m)}
  else if(b.dataset.cta){S.cta=b.dataset.cta}
  else if(b.id==='def'){setDefault()}
- else if(b.id==='copyOpen'){copy(true);return}
  else if(b.id==='copy'){copy(false);return}
  else return;
  const id=b.id;render(false);const nb=$(id);if(nb)nb.focus();
